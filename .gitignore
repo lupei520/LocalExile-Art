@@ -1,0 +1,25 @@
+# Local catalogs and imported media never belong in source control
+.local/
+media/
+previews/
+*.sqlite*
+*.db*
+*.ggpk
+*.bundle*
+*.zip
+*.log
+.env*
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.cache/
+*.mp4
+*.mov
+*.mkv
+*.gif
+*.webm
+!public/art/*.webm
+.vscode/
+Thumbs.db
+.DS_Store
