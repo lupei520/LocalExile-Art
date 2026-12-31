@@ -3,3 +3,5 @@
 *.webm binary
 *.webp binary
 *.png binary
+*.blend binary
+*.jpg binary

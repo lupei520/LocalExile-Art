@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e0f12">
+<title>流放之路特效库 · Exile VFX</title>
+<link rel="icon" href="/sigil.svg">
+<link rel="stylesheet" href="/gallery.css">
+<script type="module" src="/gallery.js"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="mark" href="/" aria-label="Exile VFX 首页"><img src="/sigil.svg" alt="" width="41" height="41">EXILE<span>VFX</span></a>
+  <nav aria-label="浏览范围">
+    <button id="all" aria-pressed="true"><i data-i="grid"></i>全部特效</button>
+    <button id="fav" aria-pressed="false"><i data-i="heart"></i>我的收藏<span id="favCount"></span></button>
+    <a id="catalog" href="/catalog" hidden><i data-i="db"></i>资源索引</a>
+  </nav>
+  <label class="find"><i data-i="search"></i><input id="search" type="search" placeholder="搜索特效、技能或编号" aria-label="搜索特效、技能或编号" autocomplete="off" maxlength="100" aria-keyshortcuts="/"><kbd>/</kbd></label>
+  <button class="iconbox" id="help" title="快捷键与说明" aria-label="快捷键与说明"><i data-i="help"></i></button>
+  <a class="iconbox" href="https://github.com/lupei520/LocalExile-Art" target="_blank" rel="noopener noreferrer" aria-label="GitHub 开源项目" title="GitHub 开源项目"><i data-i="github"></i></a>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div class="title"><h1 id="title">流放之路特效库</h1><output id="count" aria-label="筛选结果数">…</output>
+      <button class="box" id="nativeOnly" aria-pressed="false" aria-controls="grid" title="仅显示可对照原作与回读、下载原生包的作品"><i data-i="package"></i>只看原生包<span id="nativeCount">…</span></button>
+    </div>
+    <div class="toolbar">
+      <button class="box" id="toggle"><i data-i="pause"></i>全部暂停</button>
+      <label class="box selectbox" aria-label="播放倍速"><select id="speed" aria-label="播放倍速"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select><i data-i="down"></i></label>
+      <div class="layouts" role="group" aria-label="布局">
+        <button data-view="grid" title="网格" aria-label="网格"><i data-i="grid"></i></button>
+        <button data-view="dense" title="紧凑" aria-label="紧凑"><i data-i="dense"></i></button>
+        <button data-view="list" title="列表" aria-label="列表"><i data-i="list"></i></button>
+      </div>
+    </div>
+  </div>
+  <section class="filters" aria-label="特效类别"><div id="chips"></div><div class="extras"><button id="expand" aria-expanded="false" class="filter" hidden>更多<i data-i="down"></i></button></div></section>
+  <div id="subchips" hidden></div>
+  <div id="favTools" hidden><button class="box" id="export"><i data-i="download"></i>导出收藏</button><button class="box" id="import"><i data-i="upload"></i>导入收藏</button><input id="upload" type="file" accept="application/json,.json" hidden></div>
+  <section id="grid" aria-label="Blender 原创特效" aria-busy="true"></section>
+  <section id="empty" hidden><i data-i="search"></i><h2></h2><p></p><button class="primary" id="reset">查看全部特效</button></section>
+  <div id="bottom"><button class="box" id="more" hidden>加载更多</button><span id="progress"></span></div>
+  <footer><span>EXILE VFX　/　Blender 原创动画</span><button id="refresh"><i data-i="refresh"></i>刷新作品</button><button id="top"><i data-i="up"></i>回到顶部</button></footer>
+</main>
+<dialog id="viewer" aria-labelledby="name">
+  <div class="viewer-head"><div><h2 id="name"></h2><p id="en"></p></div><button id="like" class="round" aria-label="收藏"></button><button id="close" aria-label="关闭" class="round" autofocus><i data-i="close"></i></button></div>
+  <div id="sources" hidden>
+    <div class="layouts" role="group" aria-label="对照预览">
+      <button id="original" aria-pressed="true">Blender 原作</button>
+      <button id="native" aria-pressed="false">原生包回读</button>
+      <button id="compare" aria-pressed="false"><i data-i="compare"></i>同步对照</button>
+    </div>
+    <span id="sourceHint">回读为近似还原</span>
+  </div>
+  <div id="player">
+  <div class="stage">
+    <div class="panel"><video id="film" playsinline muted loop preload="metadata" aria-label="作品预览"></video><span aria-hidden="true">Blender 原作</span></div>
+    <div class="panel" id="comparison" hidden><video id="readback" playsinline muted loop preload="metadata" aria-label="原生包回读"></video><span aria-hidden="true">原生包回读</span></div>
+    <button id="prev" class="round" aria-label="上一个作品" title="上一个作品（Shift + ←）"><i data-i="left"></i></button>
+    <button id="next" class="round" aria-label="下一个作品" title="下一个作品（Shift + →）"><i data-i="right"></i></button>
+    <div id="fault" role="alert" hidden><span id="faultText"></span> <button id="retry">重新加载</button></div>
+  </div>
+  <div class="playbar">
+    <input type="range" id="seek" min="1" max="64" step="1" value="1" aria-label="定位到帧">
+    <div class="controls">
+      <button id="replay" aria-label="从头播放" title="从头播放"><i data-i="replay"></i></button>
+      <button id="back" aria-label="上一帧" title="上一帧（←）"><i data-i="back"></i></button>
+      <button id="play" aria-label="播放或暂停" title="播放或暂停（空格）"><i data-i="pause"></i></button>
+      <button id="forward" aria-label="下一帧" title="下一帧（→）"><i data-i="forward"></i></button>
+      <output id="frame"></output><span class="spacer"></span>
+      <select id="rate" aria-label="单片倍速"></select><button id="repeat" aria-label="循环" aria-pressed="true" title="循环"><i data-i="repeat"></i></button>
+      <button id="full" aria-label="全屏" title="全屏"><i data-i="full"></i></button>
+    </div>
+  </div>
+  </div>
+  <div class="info">
+    <div class="line"><div id="tags"></div><span id="spec"></span></div>
+    <div id="steps"></div><p id="note" hidden></p>
+    <div id="nativeFiles" hidden>
+      <div><strong>原生包</strong><span id="nativeStats"></span></div>
+      <a class="box" id="saveRig" download hidden><i data-i="download"></i>回读工程</a>
+      <a class="box" id="savePackage" download hidden><i data-i="download"></i>原生包 ZIP</a>
+    </div>
+    <div class="detail-actions"><div id="by"></div>
+      <a class="box" id="lookup" href="/catalog" hidden><i data-i="db"></i><span>查找相关资源</span></a>
+      <a class="box" id="saveVid" download><i data-i="download"></i>WebM</a>
+      <a class="primary" id="saveBlend" download><i data-i="download"></i>原作工程</a>
+    </div>
+  </div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="viewer-head"><h2 id="guideTitle">使用说明</h2><button class="round" id="dismiss" aria-label="关闭说明" autofocus><i data-i="close"></i></button></div>
+  <div class="guide-body"><p>这里展示 Blender 原创动画。技能名用于检索和对照，资源索引收录本机文件路径。候选关联仍需核对。</p>
+  <dl><dt>聚焦搜索</dt><dd>/</dd><dt>播放或暂停</dt><dd>空格</dd><dt>上一帧或下一帧</dt><dd>←　→</dd><dt>切换作品</dt><dd>Shift + ← / →</dd><dt>关闭详情</dt><dd>Esc</dd></dl>
+  <p>点击卡片可放大、逐帧查看、按阶段定位或下载工程。<a href="https://github.com/lupei520/LocalExile-Art/releases" target="_blank" rel="noopener noreferrer">从 GitHub 下载更多原创动效 ↗</a></p>
+  <p id="nativeHelp" hidden>选择“只看原生包”可筛出有回读预览的作品。打开“同步对照”，即可在同一时间轴上慢放或逐帧比较两段动画。回读是从原生包近似重建的动画，游戏内效果可能不同。</p>
+  <p>作品收藏保存在当前浏览器，可导出为 JSON。资源路径收藏在索引页单独管理。</p></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

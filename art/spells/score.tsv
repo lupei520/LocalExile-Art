@@ -1,0 +1,609 @@
+# id	中文检索名	English label	motion	ink	gesture	cover	ActiveSkills.Id (candidate associations)
+g0000	火球	Fireball	fireball	ember	fireball	35	fireball,playtest_spell,skeleton_projectile_fire,miner_throw_fire,fireball_alt_y
+g0300	电弧·闪电链	Arc	chain	volt	chain	33	arc,lightning_golem_arc,tangled_minion_arc
+g0301	电弧·涌动	Arc of Surging	chain	storm	split	29	arc_alt_x,harbinger_ailment_arc
+g0302	电弧·振荡	Arc of Oscillating	chain	volt	oscillate	34	arc_alt_y
+g0303	瓦尔电弧	Vaal Arc	chain	storm	vaal	34	vaal_arc
+g0006	冰霜新星	Ice Nova	nova	ice	frost	34	ice_nova,monster_area_of_effect_spell,spell_nova,spell_nova_self,relic_triggered_nova,spiky_donut,ice_nova_triggered
+g0007	冰霜新星·冰弹	Ice Nova of Frostbolts	nova	ice	bolts	37	ice_nova_alt_x
+g0008	冰霜新星·深寒	Ice Nova of Deep Freeze	nova	ice	deep	36	ice_nova_alt_y,ice_flower
+g0010	瓦尔冰霜新星	Vaal Ice Nova	nova	ice	vaal	36	vaal_ice_nova
+g0160	闪电新星	Shock Nova	nova	volt	shock	34	shock_nova,ground_effect_ring,repeated_pulse,atlas_lightning_golem_nova,epic_chest_pulse,create_cutout_circle,detonate_cutout_circle,donut_circle,camera_lens_expanding_donut,shock_nova_monster,shock_nova_alt_y
+g0161	闪电新星·行进	Shock Nova of Procession	nova	volt	rolling	38	shock_nova_alt_x,shavronne_lightning_pulse,expanding_pulse,create_expanding_ring,sequential_wifi_arcs
+g0136	冰矛	Ice Spear	missile	ice	spear	31	ice_spear,merveil_ice_spear,ice_spear_alt_y
+g0137	冰矛·分裂	Ice Spear of Splitting	missile	ice	split	38	ice_spear_alt_x,split_spell_projectile
+g0571	寒冰弹	Frostbolt	missile	ice	icebolt	37	frost_bolt,skeleton_projectile_cold,hydra_turret_projectile,oshabi_orb_projectile,frost_bolt_alt_x,frost_bolt_alt_y
+g0297	极地吐息	Creeping Frost	missile	ice	creep	40	creeping_frost,creeping_frost_alt_y
+g0298	极地吐息·冰排	Creeping Frost of Floes	missile	tide	floes	42	creeping_frost_alt_x
+g0074	亵渎之矛	Unearth	missile	bone	bone	32	unearth,affliction_daemon_destroy_corpse_projectile,unearth_channelled
+g0290	虚空匕首	Ethereal Knives	missile	steel	fan	26	ethereal_knives,maligaro_telekinetic_blades,maligaro_telekinetic_blades_in_front,maligaro_telekinetic_blades_behind,shadow_projectiles_no_los
+g0291	虚空匕首·留刃	Ethereal Knives of Lingering Blades	missile	steel	rain	28	ethereal_knives_alt_x
+g0292	虚空匕首·残杀	Ethereal Knives of the Massacre	missile	steel	circle	30	ethereal_knives_alt_y,nova_projectile_spell
+g0581	三相飞弹	Elemental Projectiles	missile	prism	prismatic	28	elemental_projectiles,breach_spell_barrage
+g0553	灵魂吸取	Essence Drain	missile	void	drain	33	essence_drain
+g0554	灵魂吸取·绝望	Essence Drain of Desperation	missile	blood	desperate	43	essence_drain_alt_x
+g0555	灵魂吸取·邪恶	Essence Drain of Wickedness	missile	void	wicked	35	essence_drain_alt_y
+g0692	灵魂撕裂	Soulrend	missile	void	homing	31	soulrend,inca_minion_projectile,lunaris_dark_projectile,death_projectile_spell,monster_soulrend
+g0693	灵魂撕裂·收割	Soulrend of Reaping	missile	rose	leech	41	soulrend_alt_x,lunaris_super_dark_projectile,elder_doom_projectile
+g0694	灵魂撕裂·螺旋	Soulrend of the Spiral	missile	void	spiral	35	soulrend_alt_y
+g0001	双向火球·试验	Fireball Alt X	missile	ember	twin	29	fireball_alt_x
+g0405	天雷之珠·电球	Ball Lightning	orbfield	volt	ball	32	ball_lightning,skeleton_projectile_lightning,inca_boss_ball_lightning,monster_projectile_spell_lightning,piety_corrupted_ball_lightning,piety_corrupted_ball_lightning_triggered,breach_ball_lightning,shavronne_ball_lightning,unholy_trio_ball_lightning
+g0406	天雷之珠·公转	Ball Lightning of Orbiting	orbfield	storm	orbit	32	ball_lightning_alt_x,lightning_orbs,breach_lightning_orbs
+g0407	天雷之珠·静电	Ball Lightning of Static	orbfield	volt	static	32	ball_lightning_alt_y,ball_lightning_self_location,harbinger_lightning_orb,kitava_beam_orb,beam_orb
+g0535	风暴漩涡	Orb of Storms	orbfield	volt	storm	32	orb_of_storms,summon_storms,orb_of_storms_alt_y
+g0536	风暴漩涡·狂飙	Orb of Storms of Squalls	orbfield	storm	squall	32	orb_of_storms_alt_x
+g0501	熔岩奔腾	Rolling Magma	orbfield	ember	roll	36	rolling_magma,rolling_magma_alt_x,rolling_magma_alt_y
+g0323	风暴爆发	Storm Burst	orbfield	volt	bounce	36	storm_burst_new,monster_storm_burst,lightning_elder_bouncing_orb,storm_burst,storm_burst_new_alt_y
+g0324	风暴爆发·排斥	Storm Burst of Repulsion	orbfield	storm	repel	36	storm_burst_new_alt_x
+g0669	寒冬宝珠	Winter Orb	orbfield	ice	winter	32	winter_orb,shavronne_levitating_projectile,winter_orb_alt_x,winter_orb_alt_y
+g0853	虚空玉	Void Sphere	orbfield	void	void	32	void_sphere,kitava_devouring_darkness,multi_teleport_blackhole_projectile,void_sphere_alt_y
+g0854	虚空玉·撕裂	Void Sphere of Rending	orbfield	rose	rend	32	void_sphere_alt_x
+g0873	水源法球	Hydrosphere	orbfield	tide	hydro	32	hydrosphere,hydrosphere_alt_x,hydrosphere_alt_y,hydrosphere_triggered
+g1089	冬潮之眼	Eye of Winter	orbfield	ice	eye	32	eye_of_winter
+g1090	冬潮之眼·终末	Eye of Winter of Finality	orbfield	ice	final	48	eye_of_winter_alt_x
+g1091	冬潮之眼·刹那	Eye of Winter of Transience	orbfield	ice	transient	32	eye_of_winter_alt_y
+g1114	电光领域	Galvanic Field	orbfield	volt	field	32	galvanic_field,galvanic_field_alt_y
+g1115	电光领域·强化	Galvanic Field of Intensity	orbfield	storm	intense	32	galvanic_field_alt_x
+g0128	火花	Spark	sparknet	volt	stream	31	spark,shaper_bullet_hell
+g0129	火花·新星	Spark of the Nova	sparknet	volt	radial	31	spark_alt_x
+g0130	火花·不可预测	Spark of Unpredictability	sparknet	storm	erratic	27	spark_alt_y
+g0131	瓦尔火花	Vaal Spark	sparknet	storm	vaal	31	vaal_spark
+g0003	瓦尔火球	Vaal Fireball	missile	ember	spiral	34	vaal_fireball,fire_orbs
+g0409	野火	Wildfire	missile	ember	scatter	34	infernal_swarm
+g0850	炽热齐射	Blazing Salvo	rain	ember	salvo	30	blazing_salvo,inca_boss_spray,hellfire_barrage,abberath_fireball_combo,lunaris_spell_barrage,shavronne_projectile_barrage,catarina_barrage,eyrie_barrage,black_star_comet_barrage,blazing_salvo_alt_x,blazing_salvo_alt_y
+g1061	禁忌仪式	Forbidden Rite	missile	void	swarm	34	forbidden_rite,lb_boss_spirit_mortar,atlas_aoe_projectile,spirit_bomb,forbidden_rite_alt_y
+g1062	禁忌仪式·灵魂献祭	Forbidden Rite of Soul Sacrifice	missile	rose	scatter	34	forbidden_rite_alt_x,vilenta_gas_mortar
+g0390	风暴呼唤	Storm Call	strike	volt	call	30	storm_call,atziri_storm_call,brine_king_storm_call,storm_call_alt_y,storm_call_no_los,storm_call_self,storm_call_attached
+g0391	风暴呼唤·特拉瑟斯	Storm Call of Trarthus	strike	steel	judgement	30	storm_call_alt_x
+g0393	瓦尔风暴呼唤	Vaal Storm Call	strike	storm	vaal	37	vaal_storm_call,atziri_storm_call_empowered
+g1111	闪电导管	Lightning Conduit	strike	volt	conduit	33	lightning_conduit,lightning_conduit_alt_y
+g1112	闪电导管·天降	Lightning Conduit of the Heavens	strike	storm	heavens	36	lightning_conduit_alt_x,stormflay_lightning_strike,lightning_elder_bolt
+g0468	神圣复仇	Divine Retribution	strike	sun	pillar	35	divine_retribution
+g1266	辉光缠身	Wreathed in Light	strike	volt	ring	30	graft_skill_esh_lightning_ring
+g0217	火雨	Firestorm	rain	ember	storm	31	firestorm,fire_storm_ignore_los,fire_storm_cascade
+g0218	火雨·陨石	Firestorm of Meteors	rain	ember	meteor	24	firestorm_alt_x,word_of_inferno_on_kill,edict_of_inferno_on_kill,decree_of_inferno_on_kill,commandment_of_inferno_on_kill,commandment_of_inferno_unique,orion_meteor
+g0219	火雨·倾泻	Firestorm of Pelting	rain	ember	pelting	31	firestorm_alt_y
+g1165	瓦尔火雨	Vaal Firestorm	rain	ember	skyfall	24	vaal_fire_storm
+g0518	虚空刀雨	Bladefall	rain	steel	blades	31	bladefall
+g0519	虚空刀雨·齐射	Bladefall of Volleys	rain	bone	volleys	31	bladefall_alt_x
+g0520	虚空刀雨·穿刺	Bladefall of Impaling	rain	steel	impale	31	bladefall_alt_y
+g0521	虚空刀雨·特拉瑟斯	Bladefall of Trarthus	rain	steel	rally	31	bladefall_alt_z
+g1271	落晶	Falling Crystals	rain	ice	shower	31	graft_skill_tul_mortars,graft_skill_tul_tornado_projectile
+g0154	冰墙	Frost Wall	front	ice	wall	35	frost_wall,frost_wall_behind_target,frost_wall_alt_y
+g0155	冰墙·侵逼	Frost Wall of Encroachment	front	ice	advance	35	frost_wall_alt_x
+g0153	力场之墙	Wall of Force	front	aether	barrier	35	wall_of_force,create_blocking_wall
+g0422	冰川之刺	Glacial Cascade	front	ice	cascade	35	player_glacial_cascade,izaro_cascade,glacial_cascade,player_glacial_cascade_alt_y
+g0423	冰川之刺·裂谷	Glacial Cascade of the Fissure	front	ice	fissure	35	player_glacial_cascade_alt_x,upheaval_to_target
+g0864	烈焰之墙	Flame Wall	front	ember	burn	35	flame_wall,cleansing_fire_wall,flame_wall_alt_y
+g0865	烈焰之墙·分叉	Flame Wall Alt X	front	ember	fork	35	flame_wall_alt_x
+g0574	漩涡	Vortex	cyclone	ice	vortex	35	vortex,water_vortex,vortex_alt_y
+g0575	漩涡·投射	Vortex of Projection	cyclone	ice	projection	35	vortex_alt_x
+g1097	龙卷风	Tornado	cyclone	steel	travel	35	tornado,sandstorm,garukhan_tornado,monster_tornado,atlas_growing_maelstrom,atlas_random_maelstrom,tornado_alt_x,tornado_triggered
+g1099	龙卷风·元素乱流	Tornado of Elemental Turbulence	cyclone	prism	prismatic	35	tornado_alt_y,qiongqi_tornadoes
+g1270	雪舞	Dance in the White	cyclone	tide	gale	35	graft_skill_tul_tornado
+g0326	烧毁	Incinerate	channel	ember	breath	33	incinerate,yeena_fire_breath,iguana_flamethrower,frontal_flamethrower,incinerate_old,incinerate_channel
+g0327	烧毁·扩张	Incinerate of Expanse	channel	ember	widen	33	incinerate_alt_x
+g0328	烧毁·排放	Incinerate of Venting	channel	ember	vent	33	incinerate_alt_y,kitava_death_breath,kitava_ultimate_death_breath
+g0445	闪电之触	Lightning Tendrils	channel	volt	tendrils	33	lightning_tendrils,shavronne_lightning_tendrils,lightning_elder_tendrils,lightning_tendrils_old
+g0446	闪电之触·偏心	Lightning Tendrils of Eccentricity	channel	storm	eccentric	41	lightning_tendrils_alt_x,triggered_lightning_cones
+g0447	闪电之触·升级	Lightning Tendrils of Escalation	channel	volt	escalate	39	lightning_tendrils_alt_y
+g0449	雷电引导	Lightning Channel	channel	volt	dual	33	lightning_channel
+g0585	灼热光线	Scorching Ray	channel	ember	ray	33	scorching_ray,mtx_flamethrower,inca_boss_laser,ground_searing_laser,geometry_thruster,trigger_beam,trigger_beam_no_los,single_ground_laser,channelled_ground_laser,scorching_ray_alt_y
+g0586	灼热光线·焚烧	Scorching Ray of Immolation	channel	ember	immolate	33	scorching_ray_alt_x
+g0703	圣怒	Divine Ire	channel	sun	divine	35	divine_ire,daemon_pulse_beam,totem_charged_beam,avarius_divine_beam
+g0704	圣怒·神圣闪电	Divine Ire of Holy Lightning	channel	volt	holy	35	divine_ire_alt_x,mass_special_beam_cannon,multi_trigger_beam
+g0705	圣怒·瓦解	Divine Ire of Disintegration	channel	sun	piercing	35	divine_ire_alt_y,solaris_energy_lance,special_beam_cannon,concentrated_beam,maven_brain_charge_beam,affliction_boss_final_grow_beam
+g0856	碎雷电闪	Crackling Lance	channel	volt	crackle	33	crackling_lance,seawitch_lightning_beam
+g0857	碎雷电闪·分枝	Crackling Lance of Branching	channel	storm	branch	33	crackling_lance_alt_x,piety_corrupted_lightning_beam,spider_god_laser_barrage,mass_beam_barrage,black_star_laser_spears
+g0858	碎雷电闪·瓦解	Crackling Lance of Disintegration	channel	volt	focus	36	crackling_lance_alt_y
+g0157	冰霜脉冲	Freezing Pulse	wave	ice	pulse	29	freezing_pulse,trigger_wave,frontal_damage_wave,monster_frost_fury,freezing_pulse_alt_x,freezing_pulse_alt_y
+g0016	激流	Riptide	wave	tide	tide	33	riptide,brine_torrent,seawitch_wave,spider_god_riptide,brine_king_flood_arena
+g0414	烈焰奔腾	Flame Surge	wave	ember	surge	29	flame_surge,flame_surge_alt_y
+g0415	烈焰奔腾·燃烧	Flame Surge of Combusting	wave	ember	combust	39	flame_surge_alt_x
+g0689	净化烈焰	Purifying Flame	wave	sun	purify	35	purifying_flame,purifying_flame_alt_y
+g0690	净化烈焰·启示	Purifying Flame of Revelations	wave	sun	reveal	39	purifying_flame_alt_x
+g0699	信念浪涌	Wave of Conviction	wave	prism	broad	29	wave_of_conviction,malachai_elemental_cone,wave_of_conviction_alt_x
+g0701	信念浪涌·特拉瑟斯	Wave of Conviction of Trarthus	wave	prism	return	29	wave_of_conviction_alt_y
+g0065	尸体爆破	Detonate Dead	blast	ember	corpse	33	detonate_dead,detonate_dead_old_monster,strongbox_corpse_explode
+g0066	尸体爆破·拾荒	Detonate Dead of Scavenging	blast	ember	scavenge	33	detonate_dead_alt_x
+g0067	尸体爆破·连锁	Detonate Dead of Chain Reaction	blast	ember	chain	33	detonate_dead_alt_y,avarius_kill_statues,monster_detonate_dead_area
+g0068	瓦尔尸体爆破	Vaal Detonate Dead	blast	blood	vaal	39	vaal_detonate_dead,vaal_detonate_dead_old
+g0071	灵体火球	Volatile Dead	blast	ember	volatile	33	volatile_dead
+g0072	灵体火球·禁闭	Volatile Dead of Confinement	blast	ember	confine	33	volatile_dead_alt_x
+g0073	灵体火球·沸腾	Volatile Dead of Seething	blast	ember	seethe	33	volatile_dead_alt_y
+g0087	霜暴	Cold Snap	blast	ice	snap	33	cold_snap,freeze,monster_cast_ground_effect,monster_cast_ground_effect_location,cold_snap_old,cold_snap_alt_y
+g0088	霜暴·威能	Cold Snap of Power	blast	ice	power	33	cold_snap_alt_x
+g0090	瓦尔霜暴	Vaal Cold Snap	blast	ice	cluster	33	vaal_cold_snap,elder_expanding_nova,vaal_cold_snap_old
+g0101	点燃	Ignite	blast	ember	ground	33	ignite,resentment,invisible_fire
+g0109	解放	Discharge	blast	prism	triple	38	discharge,prismatic_burst,mass_charge,doedre_bubble_burst,death_clap,discharge_alt_y
+g0110	解放·苦痛	Discharge of Misery	blast	rose	converge	38	discharge_alt_x,gain_charges
+g0271	引爆地雷	Detonate Mines	blast	steel	mine	33	detonate_mines,skitterbot_detonate_mines,triggered_detonate_mines
+g0396	烈焰爆破	Flameblast	blast	ember	charge	37	flameblast,atziri_flameblast,solaris_solar_flare,avarius_delayed_blast,avarius_delayed_blast_triggered,charged_blast
+g0397	烈焰爆破·迅捷	Flameblast of Celerity	blast	ember	fast	26	flameblast_alt_x
+g0398	烈焰爆破·收缩	Flameblast of Contraction	blast	ember	contract	44	flameblast_alt_y
+g0399	瓦尔烈焰爆破	Vaal Flameblast	blast	blood	series	39	vaal_flameblast,atziri_flameblast_empowered,vaal_charged_blast,vaal_charged_blast_triggerable
+g0529	冰霜炸弹	Frost Bomb	blast	ice	crystal	26	frost_bomb,living_bomb,phoenix_firebomb
+g0530	冰霜炸弹·不稳定	Frost Bomb of Instability	blast	ice	unstable	24	frost_bomb_alt_x
+g0531	冰霜炸弹·将临	Frost Bomb of Forthcoming	blast	ice	forthcoming	37	frost_bomb_alt_y
+g0546	瘟疫	Contagion	blast	venom	infection	38	contagion,trap_ground_caustic_cloud,ground_caustic_cloud,ryslatha_parasite_ground
+g0547	瘟疫·消退	Contagion of Subsiding	blast	void	spread	38	contagion_alt_x
+g0548	瘟疫·转移	Contagion of Transference	blast	venom	transfer	38	contagion_alt_y
+g0582	黑暗契约	Dark Bargain	blast	void	sacrifice	33	dark_pact,atziri_demon_self_sacrifice,dark_pact_alt_y
+g0583	黑暗契约·特拉瑟斯	Dark Bargain of Trarthus	blast	void	converge	39	dark_pact_alt_x
+g0644	瓦尔枯萎	Vaal Blight	blast	void	cells	39	vaal_blight
+g0868	咒术枯萎·咒爆	Hexblast	blast	void	hex	33	hexblast
+g0869	咒术枯萎·矛盾	Hexblast of Contradiction	blast	aether	converge	36	hexblast_alt_x
+g0870	咒术枯萎·浩劫	Hexblast of Havoc	blast	void	hexes	38	hexblast_alt_y,rune_explosion
+g0994	电光爆裂	Voltaxic Burst	blast	storm	fuse	35	voltaxic_burst,delayed_blast,delayed_blast_location,delayed_skill_trigger,attached_vaal_charged_blast,voltaxic_burst_alt_x,voltaxic_burst_alt_y
+g1065	魔力之缚	Manabond	blast	volt	staged	35	manabond,manabond_alt_x,manabond_alt_y
+g0607	火葬	Cremation	geyser	ember	corpse	32	cremation,merveil_geyser,merveil_geyser_triggerable,corpse_erruption_monster
+g0608	火葬·掘墓	Cremation of Exhuming	geyser	ember	exhume	32	cremation_alt_x,doedre_empty_cauldron
+g0609	火葬·火山	Cremation of the Volcano	geyser	ember	volcano	32	cremation_alt_y,hotdog_upheaval,abberath_meteor_upheaval
+g0100	鲜血狂怒	Blood Rage	aura	blood	blood-climb-6	34	blood_rage,mass_frenzy,drop_bear_enrage,enrage
+g0102	正义之火	Righteous Fire	aura	ember	flame-flying-9-fire	34	righteous_fire,righteous_fire_alt_y
+g0103	正义之火·秘法奉献	Righteous Fire of Arcane Devotion	aura	storm	gem-bloom-7-arcane	34	righteous_fire_alt_x
+g0105	瓦尔正义之火	Vaal Righteous Fire	aura	ember	flame-climb-10-vaal	34	vaal_righteous_fire,righteous_fire_sacrifice,vaal_righteous_fire_old
+g0242	迅捷	Haste	aura	jade	wind-flying-7	34	haste,monster_haste
+g0243	瓦尔迅捷	Vaal Haste	aura	jade	wind-wing-9-vaal	34	vaal_haste
+g0244	元素净化	Purity of Elements	aura	prism	star-bloom-6	34	purity_of_elements
+g0245	活力	Vitality	aura	jade	heart-bloom-8	34	vitality,heal,monster_use_flask,restore
+g0246	纪律	Discipline	aura	aether	gem-edge-8	34	discipline
+g0247	瓦尔纪律	Vaal Discipline	aura	aether	gem-climb-8-vaal	34	vaal_discipline
+g0248	优雅	Grace	aura	jade	leaf-wing-7	34	grace
+g0249	瓦尔优雅	Vaal Grace	aura	tide	leaf-flying-9-vaal	34	vaal_grace
+g0250	坚定	Determination	aura	steel	lion-edge-6	34	determination,mass_endurance,vaal_determination
+g0251	愤怒	Anger	aura	ember	flame-climb-8	34	anger,fire_enrage
+g0252	憎恨·恨意	Hatred	aura	ice	frost-falling-6	34	hatred,monster_hatred
+g0253	雷霆	Wrath	aura	volt	storm-flying-5	34	wrath,mass_power,lightning_golem_wrath,monster_wrath
+g0262	清晰	Clarity	aura	tide	eye-bloom-9	34	clarity
+g0263	瓦尔清晰	Vaal Clarity	aura	tide	eye-edge-9-vaal	34	vaal_clarity
+g0384	火焰净化	Purity of Fire	aura	ember	flame-edge-6	34	purity_of_fire,monster_fire_resist_aura
+g0385	瓦尔火焰不净	Vaal Impurity of Fire	aura	blood	flame-falling-8-vaal	34	vaal_impurity_of_fire
+g0386	冰霜净化	Purity of Ice	aura	ice	frost-bloom-6	34	purity_of_ice,monster_cold_resist_aura
+g0387	瓦尔冰霜不净	Vaal Impurity of Ice	aura	ice	frost-edge-8-vaal	34	vaal_impurity_of_ice
+g0388	闪电净化	Purity of Lightning	aura	volt	storm-climb-6	34	purity_of_lightning,monster_lightning_resist_aura
+g0389	瓦尔闪电不净	Vaal Impurity of Lightning	aura	storm	storm-wing-8-vaal	34	vaal_impurity_of_lightning
+g0439	灰烬之捷	Herald of Ash	aura	ember	flame-wing-6-herald	34	herald_of_ash,cover_in_ash
+g0440	寒冰之捷	Herald of Ice	aura	ice	frost-edge-7-herald	34	herald_of_ice
+g0441	闪电之捷	Herald of Thunder	aura	volt	storm-climb-5-shock	34	herald_of_thunder
+g0442	苦痛之捷	Herald of Agony	aura	venom	fangs-edge-7-herald	34	herald_of_agony
+g0443	纯净之捷	Herald of Purity	aura	sun	spire-bloom-6-herald	34	herald_of_purity
+g0448	闪电环	Lightning Circle	aura	volt	storm-edge-8-shock	34	lightning_circle
+g0541	正义闪电	Righteous Lightning	aura	volt	spark-climb-7-shock	34	righteous_lightning
+g0702	狂热	Zealotry	aura	sun	sun-wing-9	34	zealotry,perandus_buff,add_buff_to_target,add_buff_to_target_triggered
+g0706	怨毒	Malevolence	aura	void	fang-falling-7	34	malevolence
+g0718	血与沙	Blood and Sand	aura	blood	blood-edge-8-stance	34	blood_and_sand
+g0719	盛怒	Berserk	aura	blood	blade-flying-8	34	berserk
+g0732	精准	Precision	aura	steel	arrow-spire-6	34	precision
+g0733	血肉与岩石	Flesh and Stone	aura	sand	sand-bloom-8-stance	34	flesh_and_stone
+g0736	骄傲	Pride	aura	rose	crown-climb-7	34	pride
+g0746	瘟疫使徒	Plague Bearer	aura	venom	thorn-falling-7-decay	34	plague_bearer
+g0828	法术节魔	Spellslinger	aura	aether	fork-flying-5-trigger	34	spellslinger
+g0877	死亡光环	Death Aura	aura	void	mask-climb-9-decay	34	death_aura,chaos_degen_aura
+g0878	嫉妒	Envy	aura	venom	thorn-edge-8	34	envy
+g0879	元素饕餮	Gluttony of Elements	aura	prism	star-climb-6-vaal	34	gluttony_of_elements,izaro_absorb_elemental
+g0880	致盲光环	Blinding Aura	aura	sand	eye-falling-7	34	blinding_aura
+g0884	腐化魔血	Corrupting Fever	aura	blood	blood-falling-6	34	corrupting_fever
+g0889	石化之血	Petrified Blood	aura	rose	blood-spire-7	34	petrified_blood
+g1203	自动化	Automation	aura	aether	spiral-flying-6-trigger	34	automation
+g1204	自动战吼	Autoexertion	aura	sand	lion-bloom-5-echo	34	call_to_arms
+g1261	灰风呼啸	The Grey Wind Howls	aura	steel	wind-climb-7-vaal	34	graft_skill_xoph_ailment_buff
+g1264	暴烈渴望	Violent Desire	aura	blood	spear-edge-9	34	graft_skill_uulnetol_impale_buff
+g1265	温柔拥抱	Tender Embrace	aura	rose	heart-wing-8	34	graft_skill_uulnetol_lowlife_buff
+g1269	过载筋腱	Overcharged Sinews	aura	volt	spark-flying-6-trigger	34	graft_skill_esh_jolt_buff
+g1288	贝德特契约	Pact of Beidat	aura	void	gate-wing-5-trigger	34	pact_of_beidat
+g1289	戈尔契约	Pact of Ghorr	aura	blood	root-falling-7-decay	34	pact_of_ghorr
+g1290	克塔什契约	Pact of K'Tash	aura	rose	blade-climb-6-vaal	34	pact_of_ktash
+g1291	莱西亚契约	Pact of Lycia	aura	aether	chain-bloom-8-echo	34	pact_of_lycia
+g0054	不朽怒嚎	Immortal Call	guard	sun	crown-shell-8	32	immortal_call,malachai_shield,lb_boss_shield,tukohama_totem_shield,immortal_call_old
+g0055	瓦尔不朽怒嚎	Vaal Immortal Call	guard	sun	crown-vaal-12	32	vaal_immortal_call
+g0226	风暴之盾	Tempest Shield	guard	volt	storm-shock-6	32	tempest_shield,lightning_thorns,shavronne_lightning_thorns
+g0228	熔岩护盾	Molten Shell	guard	ember	flame-explode-9	40	molten_shell,molten_shell_monster
+g0229	瓦尔熔岩护盾	Vaal Molten Shell	guard	ember	flame-vaal-12	40	vaal_molten_shell,monster_vaal_molten_shell
+g0306	极地装甲	Arctic Armour	guard	ice	frost-ice-8	32	arctic_armour,piety_ice_form,arctic_armour_old,monster_arctic_armour_trigger
+g0307	瓦尔极地装甲	Vaal Arctic Armour	guard	ice	frost-ward-12	42	vaal_arctic_armour,cold_thorns
+g0710	钢铁之肤	Steelskin	guard	steel	scale-stone-8	32	steelskin,bull_thorns,steelskin_ally
+g0711	骸骨护甲	Bone Armour	guard	bone	spire-bones-7	32	bone_armour
+g0816	秘术披风	Arcane Cloak	guard	aether	wing-cloak-8	32	arcane_cloak
+g0859	寒霜护盾	Frost Shield	guard	ice	gem-dome-12	32	frost_shield,proximity_shield,proximity_shield_self,zana_player_bubble,bubble_shield,zana_extend_shield
+g1258	烈焰之心	Heart of Flame	guard	ember	heart-flare-7	32	graft_skill_xoph_molten_shell,kitava_heart_summon
+g0175	时空锁链	Temporal Chains	curse	aether	hour-time-8	31	temporal_chains,trio_add_doedre_stack,izaro_temporal_chains
+g0176	元素要害	Elemental Weakness	curse	prism	star-weak-6	31	elemental_weakness,izaro_elemental_weakness
+g0177	督军印记	Warlord's Mark	curse	blood	lion-blood-5	31	warlords_mark,warlords_mark_triggered
+g0178	惩戒	Punishment	curse	blood	thorn-doom-8	31	punishment,punishment_old
+g0180	衰弱	Enfeeble	curse	void	mask-weak-7	31	enfeeble,silence,shrink,shrink_no_los
+g0181	暗影印记·刺客印记	Assassin's Mark	curse	rose	blade-aim-6	31	assassins_mark,dominus_mark,assassins_mark_triggered
+g0182	狙击之印	Sniper's Mark	curse	steel	arrow-target-5	31	snipers_mark,screech_snipe
+g0183	绝望	Despair	curse	void	eye-drain-5	31	despair
+g0320	易燃	Flammability	curse	ember	flame-fire-7	31	flammability
+g0321	冻伤	Frostbite	curse	ice	frost-frost-6	31	frostbite
+g0322	导电	Conductivity	curse	volt	storm-storm-6	31	conductivity
+g0444	盗猎者印记	Poacher's Mark	curse	jade	fang-hunt-6	31	poachers_mark,poachers_mark_triggered
+g0549	凋零	Wither	curse	void	spiral-rot-8	31	wither,wither_old
+g0623	脆弱	Vulnerability	curse	blood	blood-death-6	31	vulnerability,vulnerable,izaro_vulnerability
+g0695	灾厄	Bane	curse	void	web-bind-8	31	bane,bane_alt_y
+g0696	灾厄·谴责	Bane of Condemnation	curse	rose	chain-doom-5	31	bane_alt_x
+g1117	炼金术士印记	Alchemist's Mark	curse	venom	gem-alchemy-5	31	alchemists_mark
+g0517	静电系带	Static Tether	bond	volt	storm-storm-6	34	static_tether,trialmaster_tether_spike
+g1101	灵魂羁绊	Soul Link	bond	ghost	heart-share-5	34	soul_link,dominus_chilling_bond,architect_healing_beam
+g1102	烈焰羁绊	Flame Link	bond	ember	flame-fire-7	34	flame_link
+g1103	吸血羁绊	Vampiric Link	bond	blood	blood-siphon-5	34	vampiric_link,elder_siphon,hellscape_demon_boss_blood_drain,architect_blood_beam,flask_draining_lasso
+g1104	保护羁绊	Protective Link	bond	steel	scale-ward-6	34	protective_link
+g1105	直觉羁绊	Intuitive Link	bond	aether	eye-spark-7	34	intuitive_link,shavronne_empower_beam
+g1106	毁灭羁绊	Destructive Link	bond	storm	spear-strike-4	34	destructive_link
+g0093	复苏僵尸	Raise Zombie	summon	bone	soldier-rise-3	34	raise_zombie,bloodchieftain_summonmonkeys,necromancer_revive_skeleton,voll_revive_undead,revenant_revive_undead,revive_after_duration,perandus_revive,revive_specific_monsters,monkey_throw,affliction_daemon_destroy_corpse_spawn_monster
+g0094	复苏僵尸·重击	Raise Zombie of Slamming	summon	bone	soldier-slam-2	34	raise_zombie_alt_x
+g0095	复苏僵尸·坠落	Raise Zombie of Falling	summon	bone	soldier-fall-1	34	raise_zombie_alt_y
+g0141	召唤灵体	Raise Spectre	summon	ghost	ghost-spirit-2	34	raise_spectre,blood_chieftain_summon_ghost_monkeys,summon_specific_monsters_from_mortar,lb_boss_summon_lieutenants,harbinger_summon_monsters,revive_monsters_in_cone,create_monster_from_corpses,raise_spectre_alt_y
+g0142	召唤灵体·短暂	Raise Spectre of Transience	summon	ghost	ghost-dive-3	34	raise_spectre_alt_x,summon_water_elementals,merveil_summon_daughters
+g0188	召唤魔侍	Summon Skeletons	summon	bone	soldier-slash-3	34	summon_skeletons,inca_boss_summon,summon_skeletons_on_self
+g0189	召唤魔侍·弓手	Summon Skeletons of Archers	summon	steel	archer-archer-3	34	summon_skeletons_alt_x
+g0190	召唤魔侍·法师	Summon Skeletons of Mages	summon	prism	mage-mage-3	34	summon_skeletons_alt_y
+g0191	瓦尔召唤魔侍	Vaal Summon Skeletons	summon	bone	soldier-legion-8	34	vaal_summon_skeletons,vaal_summon_skeletons_on_self,mass_revive_undead,revive_all_with_onslaght
+g0363	幻化守卫	Animate Guardian	summon	steel	guard-guard-1	34	animate_guardian,axis_claim_soldier_minions,summon_exile,animate_guardian_alt_y
+g0364	幻化守卫·重罚	Animate Guardian of Smiting	summon	sun	guard-smiting-1	34	animate_guardian_alt_x,summon_specific_monsters_cannot_die_on_self
+g0380	幻化武器	Animate Weapon	summon	steel	blade-spin-3	34	animate_weapon,monster_summon_animated_weapon,merveil_animate_weapon,rampage_summon_animated_weapon,animate_weapon_trigger
+g0381	幻化武器·自省	Animate Weapon of Self Reflection	summon	aether	sword-mirror-2	34	animate_weapon_alt_x
+g0382	幻化武器·远程兵器	Animate Weapon of Ranged Arms	summon	steel	bow-shoot-3	34	animate_weapon_alt_y
+g0411	召唤愤怒狂灵	Summon Raging Spirit	summon	ember	skull-rush-3	34	summon_raging_spirit,monster_summon_raging_spirit,summon_raging_spirit_alt_y,summon_raging_spirit_triggered
+g0412	召唤愤怒狂灵·巨化	Summon Raging Spirit of Enormity	summon	ember	skull-flare-1	34	summon_raging_spirit_alt_x
+g0470	召唤混沌魔像	Summon Chaos Golem	summon	void	golem-aura-1	34	summon_chaos_golem
+g0471	召唤混沌魔像·群聚	Summon Chaos Golem of Hordes	summon	void	golem-horde-3	34	summon_chaos_golem_alt_x
+g0472	召唤混沌魔像·漩流	Summon Chaos Golem of the Maelström	summon	void	golem-spin-1	34	summon_chaos_golem_alt_y
+g0473	召唤寒冰魔像	Summon Ice Golem	summon	ice	golem-barrage-1	34	summon_ice_golem
+g0474	召唤寒冰魔像·群聚	Summon Ice Golem of Hordes	summon	ice	golem-sling-3	34	summon_ice_golem_alt_x
+g0475	召唤寒冰魔像·碎裂	Summon Ice Golem of Shattering	summon	ice	golem-shatter-1	34	summon_ice_golem_alt_y
+g0476	召唤烈焰魔像	Summon Flame Golem	summon	ember	golem-spray-1	34	summon_flame_golem
+g0477	召唤烈焰魔像·群聚	Summon Flame Golem of Hordes	summon	ember	golem-flare-3	34	summon_flame_golem_alt_x
+g0478	召唤烈焰魔像·陨石	Summon Flame Golem of the Meteor	summon	ember	golem-meteor-1	34	summon_flame_golem_alt_y
+g0479	召唤闪电魔像	Summon Lightning Golem	summon	volt	golem-bolt-1	34	summon_lightning_golem,dominus_lightning_souls,summon_lightning_golem_alt_y
+g0480	召唤闪电魔像·群聚	Summon Lightning Golem of Hordes	summon	volt	golem-chain-3	34	summon_lightning_golem_alt_x,atlas_lightning_golem_buff
+g0538	召唤巨石魔像	Summon Stone Golem	summon	sand	golem-slam-1	34	summon_stone_golem
+g0539	召唤巨石魔像·群聚	Summon Stone Golem of Hordes	summon	sand	golem-crash-3	34	summon_stone_golem_alt_x
+g0540	召唤巨石魔像·守护	Summon Stone Golem of Safeguarding	summon	sand	golem-safeguard-1	34	summon_stone_golem_alt_y
+g0590	引导魔侍	Summon Skeletons Channelled	summon	bone	soldier-summon-4	34	summon_skeletons_channelled
+g0664	召唤圣物	Summon Holy Relic	summon	sun	relic-heal-1	34	summon_holy_relic,summon_holy_relic_alt_y
+g0665	召唤圣物·信念	Summon Holy Relic of Conviction	summon	sun	relic-bolt-2	34	summon_holy_relic_alt_x
+g0742	召唤腐化魔像	Summon Carrion Golem	summon	bone	golem-slash-1	34	summon_carrion_golem
+g0743	召唤腐化魔像·群聚	Summon Carrion Golem of Hordes	summon	bone	golem-sweep-3	34	summon_carrion_golem_alt_x
+g0744	召唤腐化魔像·吞食	Summon Carrion Golem of Scavenging	summon	bone	golem-consume-1	34	summon_carrion_golem_alt_y,reaper_consume_minion
+g0756	召唤飞掠者	Summon Skitterbots	summon	prism	insect-chain-2	34	summon_skitterbots,merveil_summon_spawn
+g1005	赦罪	Absolution	summon	sun	guard-ascend-2	34	absolution,avarius_summon_templars,absolution_alt_y
+g1006	赦罪·激励	Absolution of Inspiring	summon	sun	guard-bolt-3	34	absolution_alt_x
+g1079	召唤夺魂者	Summon Reaper	summon	void	reaper-slash-1	34	summon_reaper
+g1080	召唤夺魂者·亡魂	Summon Reaper of Revenants	summon	ghost	reaper-reap-3	34	summon_reaper_alt_x
+g1081	召唤夺魂者·剖腹	Summon Reaper of Eviscerating	summon	blood	reaper-pounce-1	34	summon_reaper_alt_y,reaper_slam
+g1124	冰冻军团	Frozen Legion	summon	ice	statue-sweep-6	39	frozen_legion,frozen_legion_alt_y
+g1125	冰冻军团·集结	Frozen Legion of Rallying	summon	ice	statue-legion-4	38	frozen_legion_alt_x
+g1150	瓦尔幻化武器	Vaal Animate Weapon	summon	steel	blade-ring-7	39	vaal_animate_weapon
+g1156	瓦尔赦罪	Vaal Absolution	summon	sun	guard-ascend-1	34	vaal_absolution
+g1159	瓦尔霸气	Vaal Domination	summon	sun	soldier-ascend-3	34	vaal_dominating_blow
+g1267	耀光残影	Glowing Silhouette	summon	volt	ghost-clone-3	34	graft_skill_esh_lightning_clones
+g1268	虚弱之握	Enervating Grasp	summon	volt	relic-chain-4	34	graft_skill_esh_lightning_hands
+g1272	大雪崩	The Great Avalanche	summon	ice	insect-swarm-7	39	graft_skill_tul_summon,summon_spawn,summon_monsters,summon_monsters_triggerable,summon_specific_monsters_on_self,summon_specific_monsters_on_target,summon_specific_monsters_on_target_no_los,breach_summon_monster_at_marker
+g0272	震波图腾	Shockwave Totem	device	sand	totem-pulse-6	34	shockwave_totem,shockwave_totem_alt_y
+g0273	震波图腾·权威	Shockwave Totem of Authority	device	sand	totem-authority-7	34	shockwave_totem_alt_x
+g0275	回春图腾	Rejuvenation Totem	device	jade	totem-heal-6	34	rejuvenation_totem,beacon,beacon_izaro,beacon_self,miner_beacon
+g0276	冰柱地雷	Icicle Mine	device	ice	mine-shot-9	34	icicle_mine
+g0277	冰柱地雷·扇射	Icicle Mine of Fanning	device	ice	mine-fan-8	34	icicle_mine_alt_x
+g0278	冰柱地雷·破坏	Icicle Mine of Sabotage	device	ice	mine-burst-7	34	icicle_mine_alt_y
+g0279	转化陷阱	Conversion Trap	device	aether	trap-convert-5	34	conversion_trap
+g0280	捕熊陷阱	Bear Trap	device	steel	trap-jaws-6	34	bear_trap,bear_trap_alt_y
+g0281	捕熊陷阱·穿刺	Bear Trap of Skewers	device	steel	trap-skewer-8	34	bear_trap_alt_x
+g0284	火焰陷阱	Fire Trap	device	ember	trap-fire-6	34	fire_trap,iron_oven_spawner,fire_trap_alt_y,ground_fire_self
+g0285	火焰陷阱·爆破	Fire Trap of Blasting	device	ember	trap-blast-5	34	fire_trap_alt_x,inca_boss_explosion,suicide_explosion,suicide_explosion_self,death_explode,burnwillow_target_area
+g0287	瓦尔火焰陷阱	Vaal Fire Trap	device	ember	trap-firepack-7	34	vaal_fire_trap
+g0288	诱饵图腾	Decoy Totem	device	rose	idol-decoy-5	34	decoy_totem,minion_taunt,taunt_target,totem_taunt_triggerable
+g0289	吞噬图腾	Devouring Totem	device	void	totem-pull-7	34	devouring_totem,birdman_consume_corpse,birdman_consume
+g0308	神圣火舌图腾	Holy Flame Totem	device	ember	totem-sacred-6	34	holy_flame_totem,summon_kaom_totems,totem_fire_spray,totem_fire_spray_triggerable,holy_flame_totem_alt_y
+g0309	神圣火舌图腾·怒火	Holy Flame Totem of Ire	device	ember	totem-ire-8	34	holy_flame_totem_alt_x
+g0339	灼热连接	Searing Bond	device	ember	totem-bond-7	34	searing_bond,searing_bond_alt_y
+g0340	灼热连接·引爆	Searing Bond of Detonation	device	ember	totem-detonate-6	34	searing_bond_alt_x
+g0355	闪电陷阱	Lightning Trap	device	volt	trap-thunder-8	34	lightning_trap,lightning_trap_alt_y
+g0356	闪电陷阱·电花	Lightning Trap of Sparking	device	volt	trap-spark-7	34	lightning_trap_alt_x
+g0358	瓦尔闪电陷阱	Vaal Lightning Trap	device	storm	trap-chain-12	34	vaal_lightning_trap
+g0361	烟雾地雷	Smoke Mine	device	steel	mine-smoke-6	34	smoke_mine,shrine_smoke_cloud,trap_ground_smoke
+g0408	漩涡地雷	Vortex Old	device	void	mine-vortex-8	34	vortex_old
+g0432	天雷炎爆地雷	Pyroclast Mine	device	ember	mine-magma-7	34	pyroclast_mine,pyroclast_mine_alt_y
+g0433	天雷炎爆地雷·破坏	Pyroclast Mine of Sabotage	device	ember	mine-sabotage-10	34	pyroclast_mine_alt_x
+g0508	冰冻陷阱	Ice Trap	device	ice	trap-ice-7	34	ice_trap,ice_trap_alt_y
+g0509	冰冻陷阱·空心	Ice Trap of Hollowness	device	ice	trap-hollow-9	34	ice_trap_alt_x
+g0625	爆炸陷阱	Explosive Trap	device	ember	trap-cluster-6	34	explosive_trap,hand_slam,tracking_slam
+g0626	爆炸陷阱·弹片	Explosive Trap of Shrapnel	device	steel	trap-shrapnel-8	34	explosive_trap_alt_x
+g0627	爆炸陷阱·巨幅	Explosive Trap of Magnitude	device	ember	trap-large-5	34	explosive_trap_alt_y
+g0628	虹吸陷阱	Siphoning Trap	device	ice	trap-siphon-5	34	siphoning_trap,siphoning_trap_alt_y
+g0629	虹吸陷阱·苦痛	Siphoning Trap of Pain	device	ghost	trap-pain-7	34	siphoning_trap_alt_x
+g0631	喷火陷阱	Flamethrower Trap	device	ember	trap-flame-4	34	flamethrower_trap,flamethrower_trap_alt_y
+g0632	喷火陷阱·稳定	Flamethrower Trap of Stability	device	ember	trap-stable-6	34	flamethrower_trap_alt_x
+g0634	闪电支柱陷阱	Lightning Spire Trap	device	volt	trap-spire-5	34	lightning_tower_trap,lightning_tower_trap_triggerable
+g0635	闪电支柱陷阱·电击	Lightning Spire Trap of Zapping	device	volt	trap-zap-9	34	lightning_tower_trap_alt_x
+g0636	闪电支柱陷阱·超载	Lightning Spire Trap of Overloading	device	storm	trap-overload-4	34	lightning_tower_trap_alt_y
+g0637	震波陷阱	Seismic Trap	device	steel	trap-quake-5	34	seismic_trap,seismic_trap_alt_y
+g0638	震波陷阱·巨浪	Seismic Trap of Swells	device	sand	trap-swell-7	34	seismic_trap_alt_x,architect_combo_stomp
+g0753	风暴地雷	Stormblast Mine	device	volt	mine-shock-6	34	stormblast_mine,stormblast_mine_alt_x,stormblast_mine_alt_y
+g1168	瓦尔回春图腾	Vaal Rejuvenation Totem	device	jade	totem-vaalheal-9	41	vaal_rejuvenation_totem
+g0676	风暴烙印	Storm Brand	brand	volt	storm-storm	35	storm_brand,storm_brand_alt_y
+g0677	风暴烙印·犹疑	Storm Brand of Indecision	brand	storm	storm-jump	35	storm_brand_alt_x
+g0685	末日烙印	Armageddon Brand	brand	ember	flame-meteor	35	armageddon_brand
+g0686	末日烙印·易燃	Armageddon Brand of Volatility	brand	ember	flame-volatile	32	armageddon_brand_alt_x
+g0687	末日烙印·召回	Armageddon Brand of Recall	brand	ember	flame-recall	43	armageddon_brand_alt_y
+g0831	奥术师烙印	Arcanist Brand	brand	aether	eye-trigger	35	arcanist_brand
+g0835	忏悔烙印	Penance Brand	brand	sun	spire-burst	35	penance_brand
+g0836	忏悔烙印·消散	Penance Brand of Dissipation	brand	sun	spire-pulse	35	penance_brand_alt_x
+g0837	忏悔烙印·传导	Penance Brand of Conduction	brand	prism	spire-chain	35	penance_brand_alt_y
+g0838	冬潮烙印	Wintertide Brand	brand	ice	frost-winter	35	wintertide_brand,wintertide_brand_alt_x,wintertide_brand_alt_y
+g0112	传送门	Portal	portal	tide	open	33	town_portal,kite_west_boss_use_portal,shaper_open_portal,spawn_object
+g0113	瓦尔裂隙	Vaal Breach	portal	void	breach	33	vaal_breach,vaal_cloud
+g0817	投射物之门	Projectile Portal	portal	aether	projectile	33	projectile_portal
+g0028	魔杖传送	Wand Teleport	travel	aether	wand	25	wand_teleport
+g0167	幻步	Phase Run	travel	ghost	phase	25	phase_run,violent_pace,phase_run_old
+g0184	闪电传送	Lightning Warp	travel	volt	warp	25	lightning_warp,monster_teleport,shavronne_teleport,puitotem_monster_teleport,teleport,teleport_no_los,champion_of_light_teleport,marker_warp,marker_warp_triggered,harbinger_warp,lightning_warp_alt_x,lightning_warp_alt_y
+g0187	瓦尔闪电传送	Vaal Lightning Warp	travel	storm	vaal	25	vaal_lightning_warp,lightning_elder_teleport_spark,pack_teleport,breach_team_warp,gladiator_boss_vaal_lightning_warp
+g0488	烈焰冲刺	Flame Dash	travel	ember	flame	25	flame_dash
+g0489	烈焰冲刺·焚化	Flame Dash of Incinerating	travel	ember	incinerate	25	flame_dash_alt_x
+g0490	烈焰冲刺·折返	Flame Dash of Return	travel	ember	return	42	flame_dash_alt_y
+g0610	灵体转换	Bodyswap	travel	ember	swap	39	bodyswap,dominus_death_teleport,volatile_wormhole_slam,teleport_explode_kill,bodyswap_alt_y,bodyswap_triggered
+g0611	灵体转换·献祭	Bodyswap of Sacrifice	travel	blood	sacrifice	25	bodyswap_alt_x,malachai_teleport
+g0712	冲刺	Dash	travel	steel	dash	20	dash,inca_boss_travel,dash_to_target,monster_quick_dodge,solaris_backflip
+g0729	冰霜闪现·寒冰冲刺	Frostblink	travel	ice	frost	25	frostblink,ice_warp,merveil_teleport,frostblink_alt_y
+g0730	冰霜闪现·寒风	Frostblink of Wintry Blast	travel	ice	winter	25	frostblink_alt_x
+g0745	凋零步伐	Withering Step	travel	venom	wither	25	withering_step,monster_submerge_delete,maligaro_vanish,doedre_warp,doedre_form_warp
+g1064	伏击	Ambush	travel	void	ambush	25	ambush_player,rigwald_teleport
+g1096	时空裂隙	Temporal Rift	travel	aether	rewind	41	temporal_rift,shaper_banish_zana,shaper_banish_player,zana_retreat
+g1188	疾步	Quickstep	travel	sun	quick	25	slow_dodge
+g0108	火焰武器	Fire Weapon	blade	ember	infuse	33	fire_weapon
+g0227	魔力灌注法杖	Mana-Infused Staff	blade	aether	staff	33	mana_infused_staff
+g0522	刀阵·飞刃风暴	Blade Vortex	blade	steel	orbit	33	blade_vortex,blade_vortex_old,new_blade_vortex,blade_vortex_alt_y
+g0523	刀阵·镰刀	Blade Vortex of the Scythe	blade	steel	scythe	33	blade_vortex_alt_x
+g0525	瓦尔飞刃风暴	Vaal Blade Vortex	blade	steel	vaal	33	vaal_blade_vortex
+g0556	暗影之刃	Shadow Blades	blade	void	fast	33	shadow_blades
+g0613	灵体旋刃	Spectral Spinning Weapon	blade	ghost	saw	33	spectral_spinning_weapon,heist_bouncing_sawblade
+g0824	剑刃爆破	Blade Blast	blade	steel	blast	33	blade_blast,daresso_sword_trap
+g0825	剑刃爆破·卸载	Blade Blast of Unloading	blade	steel	unload	33	blade_blast_alt_x
+g0826	剑刃爆破·匕首引爆	Blade Blast of Dagger Detonation	blade	steel	daggers	33	blade_blast_alt_y
+g0886	收割	Reap	blade	blood	reap	33	reap,reap_alt_y
+g0887	收割·屠戮	Reap of Butchery	blade	blood	butcher	33	reap_alt_x
+g1100	能量之刃	Energy Blade	blade	volt	energy	33	energy_blade,wand_strike
+g1147	瓦尔收割	Vaal Reap	blade	blood	blood	33	vaal_reap
+g0550	枯萎	Blight	tendril	void	blight	34	blight,blight_old
+g0551	枯萎·瘟疫	Blight of Contagion	tendril	venom	spread	34	blight_alt_x
+g0552	枯萎·萎缩	Blight of Atrophy	tendril	void	rot	34	blight_alt_y,spider_god_acid_lightning_spray
+g0881	赤炼·抽血	Exsanguinate	tendril	blood	blood	34	exsanguinate,exsanguinate_alt_y
+g0882	赤炼·传导	Exsanguinate of Transmission	tendril	blood	chain	34	exsanguinate_alt_x
+g0099	伤害灌注	Damage Infusion	offering	aether	gem-consume	34	damage_infusion
+g0418	亵渎	Desecrate	offering	venom	thorn-desecrate	34	desecrate,drop_bear_desecration
+g0419	血肉奉献	Flesh Offering	offering	blood	blood-flesh	34	flesh_offering
+g0420	骸骨奉献	Bone Offering	offering	bone	spire-bone	34	bone_offering,bone_prison,bone_slam
+g0421	灵魂奉献	Spirit Offering	offering	ghost	eye-spirit	34	spirit_offering
+g0430	号召	Convocation	offering	tide	gate-recall	34	convocation
+g0640	瓦尔血肉奉献	Vaal Flesh Offering	offering	blood	fang-vaal	34	vaal_flesh_offering
+g1077	鲜血奉献	Blood Offering	offering	blood	heart-blood	34	blood_offering,piety_summon_blood_elementals
+g0679	战旗	War Banner	banner	blood	spear	33	war_banner
+g0680	恐惧之旗	Dread Banner	banner	void	fang	33	dread_banner
+g0993	反抗之旗	Defiance Banner	banner	sun	scale	33	defiance_banner
+g0688	烙印召回	Brand Recall	runes	aether	recall	35	brand_recall,breach_recall
+g0818	风暴咒符	Stormbind	runes	volt	lattice	35	stormbind,maven_memory_game,stormbind_alt_y
+g0819	风暴咒符·传送	Stormbind of Teleportation	runes	storm	warp	35	stormbind_alt_x
+g0863	力量法印	Sigil of Power	runes	sun	sigil	35	sigil_of_power
+g0714	复制	Replicate	summon	aether	ghost-mirror-2	32	replicate,atziri_mirror_image,daresso_summon_clones_spell,atlas_split_form
+g1095	荒野呼唤·试验	Call Of The Wild	summon	jade	wolf-hunt-2	32	call_of_the_wild,summon_critters,summon_taniwha_tail
+g0009	冰火交融	Icefire	nova	prism	reverse	32	ice_fire,reverse_expanding_ring
+x0211	冰风暴	Icestorm	rain	ice	deluge	31	icestorm,inca_boss_icestorm,inca_boss_icestorm_triggered,breach_blizzard
+x0657	迫击炮	Mortar	rain	sand	boulder	31	mortar_with_ground_effects,inca_boss_rocks,inca_boss_rocks_triggered,monster_mortar,kaom_volcano_mortar,matriach_fire_mortar,vilenta_bomb_toss,geometry_mortars_spell,monster_mortar_around_caster,betrayal_siege_cannon
+x0996	骨骸迫击炮	Bone Mortar	rain	bone	spines	31	breach_bone_mortar,corpse_mortar
+x1706	腐烂之泪	Tears of Rot	rain	venom	torrent	31	animosity,dominus_blood_rain,spawn_blood_meteors,fire_blood_meteors
+x1940	天谴	Heaven's Scourge	rain	sun	steel	31	triggered_heavens_scourge
+x0242	瓦尔活力	Vaal Vitality	aura	jade	heart-bloom-9-vaal	34	vaal_vitality
+x0277	领主意志	Will of the Lords	aura	sun	crown-wing-7	34	breach_hand_trap
+x0491	蜂巢之捷	Herald of the Hive	aura	venom	web-flying-6-herald	34	herald_of_the_breach
+x0494	圣化	Consecrate	aura	sun	sun-bloom-8	34	consecrate,triggered_consecrate
+x0809	护符衰败	Talisman Degen	aura	void	thorn-falling-5	34	talisman_degen
+x0884	易伤光环	Increased Damage Taken Aura	aura	rose	fang-edge-6	34	monster_aura_increased_damage_taken
+x0886	移动惩罚	Damage On Movement Skill Use Aura	aura	blood	wind-falling-5	34	monster_aura_take_damage_on_movement_skill_use
+x0900	元素守护	Elemental Warding	aura	prism	star-edge-8	34	elemental_warding
+x1257	暗影形态	Shade Form	aura	void	mask-flying-5	34	shade_form
+x1279	猫之势	Aspect of the Cat	aura	jade	eye-flying-5	34	aspect_cat,rigwald_wolf_form
+x1280	飞鸟之势	Aspect of the Avian	aura	tide	wings-wing-8	34	aspect_bird
+x1281	蜘蛛之势	Aspect of the Spider	aura	void	web-edge-8	34	aspect_spider,atlas_spider_web
+x1282	蟹之势	Aspect of the Crab	aura	steel	scale-edge-6	34	aspect_crab
+x1283	海王之势	Aspect of the Brine King	aura	tide	tide-climb-7	34	aspect_brine_king
+x1284	月影之势	Aspect of Lunaris	aura	ice	moon-falling-8	34	aspect_lunaris
+x1285	日耀之势	Aspect of Solaris	aura	sun	sun-flying-8	34	aspect_solaris
+x1286	蛛神之势	Aspect of Arakaali	aura	venom	hook-climb-7	34	aspect_arakaali
+x1415	专注	Focus	aura	aether	eye-climb-5	34	focus
+x1613	拥抱疯狂	Embrace Madness	aura	void	spiral-falling-7	34	embrace_madness
+x1689	嗜血	Thirst for Blood	aura	blood	fang-flying-5	34	thirst_for_blood
+x1690	失心	Unhinge	aura	void	mask-falling-5	34	unhinge
+x1819	姿态切换	Stance Swap	aura	sand	blade-spire-6-stance	34	blood_sand_triggered
+x1854	树皮护甲	Barkskin	aura	jade	root-edge-8	34	barkskin
+x1856	苦难	Affliction	aura	void	chain-falling-5-decay	34	minion_sacrifice
+x1857	安抚	Pacify	aura	ghost	lotus-bloom-7	34	pacify
+x1858	贪食	Ravenous	aura	blood	fangs-climb-8	34	ravenous
+x1872	无羁化身	Unbound Avatar	aura	prism	star-wing-9-vaal	34	ailment_bearer,piety_fire_form
+x1874	伪装	Assume Disguise	aura	ghost	mask-wing-6	34	mtx_disguise
+x1221	烈焰神盾	Fire Aegis	guard	ember	flame-flare-8	34	aegis_fire
+x1222	寒冰神盾	Cold Aegis	guard	ice	frost-ice-10	34	aegis_cold
+x1223	元素神盾	Elemental Aegis	guard	prism	star-shell-9	34	aegis_elemental
+x1224	雷电神盾	Lightning Aegis	guard	volt	storm-reflect-8	34	aegis_lightning
+x1225	物理神盾	Physical Aegis	guard	steel	blade-stone-6	34	aegis_physical
+x1688	原初神盾	Primal Aegis	guard	prism	crown-ward-9	34	aegis_elementalist
+x1678	护盾碎裂	Shield Shatter	guard	steel	scale-ward-7	40	shield_shatter
+x1679	守卫碎裂	Ward Shatter	guard	aether	gem-ward-6	40	ward_shatter
+x0271	冰冻地雷	Freeze Mine	device	ice	mine-freeze-7	33	freeze_mine,trap_ground_ice
+x0467	火焰新星地雷	Fire Nova Mine	device	ember	mine-bomb-7	33	fire_nova
+x1078	小型圣坛	Create Lesser Shrine	device	sun	shrine-fountain-6	33	create_lesser_shrine
+x1230	诅咒塑像	Summon Doedre's Effigy	device	void	idol-convert-6	33	summon_doedres_effigy
+x1258	石化雕像	Petrification Statue	device	sand	idol-taunt-7	33	summon_petrification_statue,merveil_summon_statue,avarius_raise_statues
+x1680	嘲讽机关	Summon Taunting Contraption	device	steel	spire-taunt-9	33	summon_taunting_contraption
+x1822	召唤木桶	Summon Barrel	device	sand	mine-cluster-5	33	mtx_raccoon_trash,summon_specific_barrels,summon_specific_barrels_in_front,summon_specific_barrels_from_mortar
+x1852	黑暗雕像	Summon Dark Effigy	device	void	idol-beam-6	33	summon_dark_effigy,trialmaster_chaos_shrine
+x0394	裁决风暴	Storm of Judgement	strike	sun	judgement	31	atziri_unique_staff_storm_call,offering_of_judgement
+x0569	风暴敕令	Word of the Tempest	strike	volt	storm	31	word_of_tempest_on_hit,edict_of_tempest_on_hit,decree_of_tempest_on_hit,commandment_of_tempest_on_hit
+x0715	雷霆敕令	Word of Thunder	strike	volt	thunder	31	word_of_thunder_on_kill,edict_of_thunder_on_kill,decree_of_thunder_on_kill,commandment_of_thunder_on_kill
+x1026	闪电之矢	Lightning Bolt	strike	volt	single	31	triggered_lightning_spell,triggered_lightning_spell_on_hit
+x1873	觉醒之怒	Fury of the Awakener	strike	rose	sky	31	mtx_player_die_beam,solaris_sky_beam,solaris_super_sky_beam
+x0399	鲜血圣礼	Blood Sacrament	blast	blood	converge	35	blood_sacrament
+x0403	裁决烈焰	Flames of Judgement	blast	sun	charge	35	atziri_unique_staff_flameblast
+x0612	木桶爆破	Barrel Explosion	blast	ember	cluster	35	barrel_explosion
+x0634	吞噬诅咒	Curse Consume	blast	void	devour	35	curse_consume,abyssal_well
+x0694	火焰敕令	Word of Flames	blast	ember	blossom	35	word_of_flames,edict_of_flames,decree_of_flames,commandment_of_flames
+x0791	烈焰爆裂	Fire Burst	blast	ember	blast	35	triggered_explosion,fire_burst
+x0817	感电地面	Shock Ground	blast	volt	ground	35	shock_ground,shock_ground_on_hit
+x0888	流血新星	Bleed Nova	blast	blood	blood	35	monster_bleed_nova,architect_blood_explosion
+x0889	抹除	Kill	blast	void	single	35	kill,execute_geal,execute_corpse_geal,execute_geal_no_los
+x0932	点燃爆破	Ignition Blast	blast	ember	stain	35	ignition_blast
+x1143	疫病	Plague	blast	venom	vile	35	plague
+x1191	尾随脓疱	Stalking Pustule	blast	venom	seed	35	stalking_pustule
+x1255	灵魂爆发	Spirit Burst	blast	ghost	triple	35	spirit_burst
+x1555	污染	Contaminate	blast	venom	pool	35	create_fungal_ground_on_kill
+x1661	厄运爆炸	Doom Blast	blast	rose	hex	35	doom_blast
+x1671	死亡之愿	Death Wish	blast	blood	chain	35	death_wish
+x1821	骨堆	Bone Corpses	blast	bone	bones	35	bone_corpses
+x1831	复仇之火	Avenging Flame	blast	ember	delayed	35	avenging_flame
+x1888	力量释放·试验	Unleash Power	blast	prism	burst	35	unleash_power
+x1913	腐蚀反击	Caustic Retribution	blast	venom	stain	35	biting_braid_nova
+x1922	爆裂之蛙	Bursting Toad	blast	venom	volatile	35	exploding_poison_toad
+x0995	吞骨	Consume Bones	offering	bone	spire-consume	34	breach_consume_bones
+x1419	血肉盛宴	Feast of Flesh	offering	blood	fang-devour	34	feast_of_flesh
+x1802	指引蚁群	Direct Ants	offering	venom	web-mass	34	mtx_direct_line_of_ants
+x1914	无尽血肉	Ceaseless Flesh	offering	rose	blood-army	34	restless_dead
+x0528	寒冬敕令	Word of Winter	missile	ice	volley	30	word_of_winter_when_hit,edict_of_winter_when_hit,decree_of_winter_when_hit,commandment_of_winter_when_hit
+x0621	寒冰元素之矛	Ice Elemental Spear	missile	ice	icicle	30	ice_elemental_spear,cold_beam_retaliation
+x1290	火焰投射反击	Fire Projectile Retaliation	missile	ember	retaliate	30	fire_projectile_retaliation
+x1291	物理投射反击	Physical Projectile Retaliation	missile	steel	shotgun	30	physical_projectile_retaliation
+x1849	星穹喷绘	Spray Paint Celestial	missile	aether	scatter	30	spray_paint_celestial
+x1850	熔岩喷绘	Spray Paint Magmatic	missile	ember	fan	30	spray_paint_magmatic
+x1851	血色喷绘	Spray Paint Blood	missile	blood	swarm	30	spray_paint_blood
+x0810	护符雷旋	Talisman Summon Lightning Spiral	orbfield	volt	spiral	31	talisman_summon_lightning_spiral
+x1264	不稳异象	Volatile Anomaly	orbfield	void	anomaly	31	volatile_anomaly
+x1820	引力球	Gravity Sphere	orbfield	void	gravity	31	gravity_sphere_triggered
+x0611	诅咒转移	Curse Transfer	curse	void	gate-bind-5	34	curse_transfer
+x0808	测距	Range Finder	curse	steel	eye-aim-4	34	range_finder
+x0927	暗影绝望	Shaper's Despair	curse	void	lock-drain-7	34	shaper_projectile
+x1180	虚空凝视	Void Gaze	curse	void	eye-doom-7	34	void_gaze,blinding_gaze,summon_eye
+x1532	标记猎物	Signal Prey	curse	jade	spear-hunt-4	34	signal_prey
+x1855	忏悔之印	Penance Mark	curse	sun	cross-target-6	34	penance_mark
+x0472	幻象跃迁	Illusory Warp	travel	aether	mirror	26	illusory_warp
+x0783	雷云传送	Storm Cloud Lightning Warp	travel	volt	storm	26	storm_cloud_lightning_warp
+x0843	灼热足迹	Abberath's Fury	travel	ember	ashes	26	abberaths_fury_explosion,abberaths_fury
+x0866	石门跃迁	Izaro Warp	travel	sand	marker	26	izaro_warp
+x0891	光明跃迁	Goddess Warp	travel	sun	light	26	goddess_warp
+x0910	裂隙行者	Atlas Riftwalk	travel	aether	loop	26	atlas_riftwalk
+x1193	战争迷雾	Fog of War	travel	steel	smoke	26	fog_of_war,shrine_player_smoke_trail
+x1245	死亡行走	Death Walk	travel	blood	explode	26	death_walk
+x1426	秘法余波	Arcane Wake	travel	aether	skip	26	arcane_wake
+x1492	迷雾倒影	Misty Reflection	travel	ghost	veil	26	misty_reflection
+x1797	逼近烈焰	Approaching Flames	travel	ember	burn	26	approaching_flames
+x1803	变形镜像	Polymorph	travel	jade	mirror	26	mtx_polymorph_player
+x0758	霜冻敕令	Word of Frost	wave	ice	echo	31	word_of_frost,edict_of_frost,decree_of_frost,commandment_of_frost,sea_witch_screech,bat_screech_nova,bat_screech,despair_bear_roar,doedre_screech
+x0894	古代冷波	Inca Boss Freezing Pulse	wave	ice	cone	31	inca_boss_freezing_pulse
+x0627	火元素锥形吐息	Fire Elemental Cone	channel	ember	waves	33	fire_elemental_cone
+x0822	冰矢引导	Frost Bolt Channel	channel	ice	dual	33	frost_bolt_channel
+x0892	天光射线	Goddess Beam	channel	sun	judgement	33	goddess_beam,spider_god_activate_laser,transition_beam
+x0922	星界怒火	Shaper's Ire	channel	aether	cannon	33	shaper_beam
+x0979	吐焰	Flame Breath	channel	ember	overheat	33	flame_breath
+x1079	船首焚烧	FigureHead Incinerate	channel	ember	sweep	33	figurehead_incinerate
+x1912	炽灼凝视	Blazing Glare	channel	ember	focus	33	solartwine_nova
+x0698	双剑显形	Manifest Dancing Dervishes	blade	steel	chase	33	manifest_dancing_dervishes
+x0762	刀刃敕令	Word of Blades	blade	steel	arc	33	word_of_blades,edict_of_blades,decree_of_blades,commandment_of_blades
+x1312	守卫武器	Animate Guardian's Weapon	blade	steel	transform	33	animate_guardian_weapon,summon_gold_animated_armour
+x1939	撕裂	Fleshrend	blade	blood	gash	33	triggered_bloodrend
+x0703	坟墓敕令	Word of the Grave	summon	bone	soldier-rush-4	34	word_of_the_grave_on_kill,edict_of_the_grave_on_kill,decree_of_the_grave_on_kill,commandment_of_the_grave_on_kill
+x0707	倒影敕令	Word of Reflection	summon	aether	ghost-mirror-1	34	word_of_reflection_when_hit,edict_of_reflection_when_hit,decree_of_reflection_when_hit,commandment_of_reflection_when_hit
+x0812	召唤幽狼	Summon Spectral Wolf	summon	ghost	wolf-chase-3	34	summon_spectral_wolf,summon_spectral_wolf_triggered
+x0814	召唤灵虎	Summon Spectral Tiger	summon	sand	cat-pounce-1	34	summon_spectral_tiger
+x0935	灵之群影	Spectral Spirits	summon	ghost	ghost-swarm-3	34	spectral_spirits
+x1032	唤蛛	Raise Spiders	summon	venom	spider-swarm-5	34	raise_spiders,cover_in_spiders
+x1139	召唤兽群·鸟	Summon Bestial Rhoa	summon	sand	bird-dive-1	34	summon_beastial_rhoa
+x1140	召唤兽群·熊	Summon Bestial Ursa	summon	bone	bear-slam-1	34	summon_beastial_ursa,drop_bear_rain
+x1141	召唤兽群·蛇	Summon Bestial Snake	summon	venom	snake-sling-1	34	summon_beastial_snake
+x1157	秘法使者	Summon Harbinger of the Arcane	summon	aether	relic-mage-1	34	summon_harbinger_of_the_arcane,summon_harbinger_of_the_arcane_ascendancy
+x1158	时间使者	Summon Harbinger of Time	summon	tide	relic-orbit-1	34	summon_harbinger_of_time,summon_harbinger_of_time_ascendancy
+x1159	专注使者	Summon Harbinger of Focus	summon	sun	relic-guard-1	34	summon_harbinger_of_focus,summon_harbinger_of_focus_ascendancy
+x1160	方位使者	Summon Harbinger of Directions	summon	ghost	wing-ring-1	34	summon_harbinger_of_directons
+x1161	风暴使者	Summon Harbinger of Storms	summon	volt	wing-bolt-1	34	summon_harbinger_of_storms
+x1162	残暴使者	Summon Harbinger of Brutality	summon	blood	wing-slash-1	34	summon_harbinger_of_brutality
+x1163	高阶秘法使者	Summon Greater Harbinger of the Arcane	summon	aether	relic-mage-3	34	summon_harbinger_of_the_arcane_uber
+x1164	高阶时间使者	Summon Greater Harbinger of Time	summon	tide	relic-orbit-3	34	summon_harbinger_of_time_uber
+x1165	高阶专注使者	Summon Greater Harbinger of Focus	summon	sun	relic-guard-3	34	summon_harbinger_of_focus_uber
+x1166	高阶方位使者	Summon Greater Harbinger of Directions	summon	ghost	wing-ring-4	34	summon_harbinger_of_directons_uber
+x1167	高阶风暴使者	Summon Greater Harbinger of Storms	summon	volt	wing-bolt-3	34	summon_harbinger_of_storms_uber
+x1168	高阶残暴使者	Summon Greater Harbinger of Brutality	summon	blood	wing-slash-3	34	summon_harbinger_of_brutality_uber
+x1307	闪电虚影反击	Lightning Clone Retaliation	summon	volt	ghost-bolt-2	34	lightning_clone_retaliation
+x1348	幻灵	Summon Phantasm	summon	ghost	ghost-shoot-3	34	triggered_summon_phantasm
+x1378	暗翼降临	Summon an image of Beidat, Archangel of Death	summon	void	wing-ascend-1	34	spawn_object_mtx_pale_boss
+x1379	苍白之翼	Summon Pale Angel	summon	bone	wing-dive-2	34	spawn_object_mtx_pale_elite
+x1380	苍白之羽	Summon Pale Cherubim	summon	bone	bird-sling-3	34	spawn_object_mtx_pale_fodder_1
+x1381	苍白侍从	Summon Pale Servitor	summon	bone	guard-summon-2	34	spawn_object_mtx_pale_fodder_2
+x1382	赤角降临	Summon an image of K'Tash, the Hate Shepherd	summon	blood	skull-ascend-1	34	spawn_object_mtx_demon_boss
+x1383	魔翼	Summon Demon Harpy	summon	void	bird-rush-3	34	spawn_object_mtx_demon_elite,summon_mass_blood_ravens
+x1384	魔仆	Summon Demon Imp	summon	blood	skull-throw-3	34	spawn_object_mtx_demon_fodder_1,atziri_summon_demons
+x1385	魔兽	Summon Demon Beast	summon	blood	beast-pounce-2	34	spawn_object_mtx_demon_fodder_2,summon_sandspitters
+x1635	林地守灵	Tawhoa's Chosen	summon	jade	guard-slam-1	34	summon_mirage_chieftain
+x1765	弩手队列	Summon Arbalists	summon	steel	archer-shoot-4	34	summon_arbalists,summon_warband_pack
+x1816	触发机关	Summon Triggerbots	summon	volt	insect-bolt-2	34	summon_triggerbots
+x1817	食骨者	Summon Bone Feeders	summon	bone	skull-consume-3	34	summon_abyssal_constructs
+x1826	活体闪电	Summon Living Lightning	summon	volt	ghost-chain-4	34	support_triggered_living_lightning,summon_specific_monster_in_front_of_enemy,summon_specific_monster_in_front_of_enemy_no_los,summon_specific_monster_behind_enemy,summon_specific_monster_behind_enemy_no_los,summon_specific_monsters_in_front
+x1829	光辉哨兵	Summon Sentinel of Radiance	summon	sun	guard-flare-1	34	summon_sentinel_of_radiance,summon_standalone_map_boss
+x1830	元素圣物	Summon Elemental Relic	summon	prism	relic-barrage-3	34	summon_elemental_relic
+x1835	坐下·灵犬	Sit!	summon	ghost	wolf-guard-1	34	mtx_hunting_dog_sit
+x1836	翻滚·灵犬	Roll Over!	summon	ghost	wolf-spin-1	34	mtx_hunting_dog_roll_over
+x1837	伏地·灵犬	Play Dead!	summon	ghost	wolf-fall-1	34	mtx_hunting_dog_play_dead
+x1838	呼唤·灵犬	Who's a Good Doggy?	summon	ghost	wolf-recall-1	34	mtx_hunting_dog_pet
+x1839	赤焰先灵	Summon Spirit of Kaom	summon	ember	guard-slam-1	34	summon_spirit_of_kaom
+x1840	盾卫先灵	Summon Spirit of Utula	summon	steel	guard-shield-1	34	summon_spirit_of_utula
+x1841	赤斧先灵	Summon Spirit of Akoya	summon	blood	soldier-axe-1	34	summon_spirit_of_akoya
+x1842	巨石先灵	Summon Spirit of Kahuturoa	summon	sand	golem-crash-1	34	summon_spirit_of_kahuturoa
+x1843	潮汐先灵	Summon Spirit of Rakiata	summon	tide	mage-spray-1	34	summon_spirit_of_rakiata
+x1844	寒羽先灵	Summon Spirit of Ikiaho	summon	ice	bird-sling-1	34	summon_spirit_of_ikiaho
+x1845	猎弓先灵	Summon Spirit of Ahuana	summon	jade	archer-hunt-1	34	summon_spirit_of_ahuana
+x1846	幽魂先灵	Summon Spirit of Tawhanuku	summon	void	skull-spirit-1	34	summon_spirit_of_tawhanuku
+x1847	大地先灵	Summon Spirit of Maata	summon	sand	statue-rise-1	34	summon_spirit_of_maata
+x1848	雷光先灵	Summon Spirit of Kiloava	summon	volt	soldier-bolt-1	34	summon_spirit_of_kiloava
+x1853	变形拟态	Transform into Mimic	summon	void	relic-mirror-1	34	mtx_mimic_transform
+x1862	神圣灵火	Summon Sacred Wisps	summon	sun	wing-orbit-3	34	summon_sacred_wisp
+x1878	虚空幼体	Summon Void Spawn	summon	void	insect-horde-4	34	summon_void_spawn
+x1879	记忆残片	Summon Shaper Memory	summon	aether	relic-mirror-3	34	summon_shaper_apparition
+x1920	蜂群孵化	Summon Hiveborn	summon	venom	insect-horde-6	34	the_great_avalanche,insectspawnerspawn
+x1263	永恒一瞥	Glimpse of Eternity	runes	aether	shrine	34	glimpse_of_eternity
+x1580	符文爆破	Rune Blast	runes	volt	detonate	34	rune_blast
+x1581	符文爆破·传送	Rune Blast of Teleportation	runes	volt	step	34	rune_blast_alt_x
+x1607	时间静止	Suspend in Time	runes	aether	stop	34	suspend_in_time
+x1617	烙印激增	Brandsurge	runes	sun	recall	34	brandsurge
+x1715	女王号令	Queen's Demand	runes	rose	sigil	34	queens_demand
+x1818	幸运掷币	Flip a coin	runes	sun	shrine	34	mtx_coin_flip
+x1173	暗舌之吻	Darktongue's Kiss	tendril	rose	leech	34	darktongue_kiss
+x1919	恶爪	Foulgrasp	tendril	venom	grip	34	enervating_grasp,dominus_grab,grasping_ornaments,hellscape_tentacle_grab
+x0786	电能纽带	Vinktar Lightning Bond	bond	volt	storm-strike-5	33	vinktar_lightning_bond
+x1292	旋风	Twister	cyclone	sand	sand	35	avian_tornado
+x0427	风暴震荡	Storm Cascade	front	volt	cascade	34	storm_cascade_player,storm_cascade
+x0688	利刃骤雨	Rain Of Blades	rain	steel	steel	33	labyrinth_boss_rain_of_blades
+x1929	幽冥熔炉·试验	Ghost Furnace	device	void	shrine-fire-6	34	ghost_furnace
+x1930	诱饵	Set Shark Bait	device	tide	trap-pull-6	34	mtx_command_land_shark_pet
+x0465	铁笼合围	Brutus Cage Summon	front	steel	cage	34	brutus_cage_summon
+x0466	荆棘地刺	Brutus Spiked Ground	front	bone	erupt	34	brutus_spiked_ground
+x1000	海床隆起	Brine King Upheaval	front	tide	flood	34	brine_king_upheaval
+x1305	潜伏地刺	Bestiary Spider Ground Stab	front	venom	crown	34	bestiary_spider_ground_stab
+x1757	离子囚笼	Ion Cannon Cage	front	volt	prison	34	ion_cannon_cage
+x1789	游移火幕	Summon Moving Flame Wall	front	ember	moving	34	summon_moving_flame_wall,push_moving_flame_wall
+x0484	多重水柱	Merveil Multigeyser	geyser	tide	many	33	merveil_multigeyser
+x0474	奥术飞弹波	Monster Projectile Spell	missile	aether	slow	32	monster_projectile_spell,monster_projectile_spell_self,monster_projectile_spell_ally,player_projectile_spell,trigger_projectile_spell,geometry_projectiles_spell,geometry_projectiles_spell_channelled
+x1215	渐停飞弹	Decelerating Projectile	missile	aether	brake	32	decelerating_projectile,monster_fading_projectile_spell
+x1334	延时飞弹	Delayed Spell Projectile	missile	aether	heavy	32	delayed_spell_projectile,synthesis_turret_charge_projectile
+x1082	交叉爆印	Kitava X Blast	blast	blood	cross	36	kitava_x_blast
+x1083	八向爆印	Kitava X Nuke	blast	blood	nuke	36	kitava_x_nuke
+x1242	术式触发	Geometry Spell	blast	aether	square	36	geometry_spell,effect_driven_spell,geometry_trigger,geometry_spell_channelled,instant_spell
+x1474	三角震荡	Cascading Triangle Slam	blast	sun	triangle	36	cascading_triangle_slam
+x1571	狭道爆破	Orion Corridor Blast	blast	rose	corridor	36	orion_corridor_blast
+x1572	环阵爆破	Orion Circle Maze Blast	blast	blood	maze	36	orion_circle_maze_blast
+x1155	矩阵轰击	Mortar In Rectangle	rain	void	carpet	32	mortar_in_rectangle,catarina_carpet_mortar,rectangle_mortar_with_rotating_orbs
+x1442	横扫轰击	Catarina Sideways Carpet Bomb	rain	void	side	32	catarina_sideways_carpet_bomb
+x1007	一线弹雨	Breach Mortar In Line	rain	tide	line	32	breach_mortar_in_line
+x1150	扇扫光束	Kitava Beam Sweep	channel	blood	sweep	33	kitava_beam_sweep,orion_beam_sweep
+x1430	折射光束	Multi Reflection Beam	channel	prism	reflect	33	multi_reflection_beam,synthesis_beam_refraction
+x1486	束流弹幕	Shock Rifle Disco	channel	volt	barrage	33	shock_rifle_disco
+x1574	束流炸弹	Orion Beam Bomb	channel	rose	bomb	33	orion_beam_bomb
+x1487	锥形声浪	Expanding Cone Waves	wave	steel	screech	30	expanding_cone_waves
+x1478	多向旋转光束	Spinning Ground Laser	device	volt	spire-laser-5	36	spinning_ground_laser,maven_rotating_beams
+x1488	扩张力场	Expanding Effect	nova	aether	repeat	36	expanding_effect
+x1207	驻地龙卷	Garukhan Stationary Tornado	cyclone	steel	stationary	34	garukhan_stationary_tornado,garukhan_stationary_tornado_enemy

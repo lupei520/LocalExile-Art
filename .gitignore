@@ -1,5 +1,10 @@
 # Local catalogs and imported media never belong in source control
 .local/
+/public/art/spells/
+HANDOFF.md
+*.blend[0-9]*
+*.blend
+!public/art/*.blend
 media/
 previews/
 *.sqlite*

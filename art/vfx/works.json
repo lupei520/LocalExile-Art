@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "toolchain": {
+    "blender": "5.2.3 LTS",
+    "renderEngine": "BLENDER_EEVEE",
+    "fps": 24,
+    "resolution": [1280, 720],
+    "externalAssets": false,
+    "audio": false
+  },
+  "preview": {"width": 1280, "height": 720, "fps": 24, "codec": "VP9", "audio": false},
+  "works": [
+    {
+      "id": "ART-VFX-001", "generator": "shatterlight", "titleZh": "碎光弧", "titleEn": "Shatterlight Arc",
+      "category": "刀光", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "frames": [1, 48], "coverFrame": 19, "seed": 87201,
+      "loop": false, "stages": ["蓄势", "划过", "碎片逸散", "消散"], "review": "待人工验收",
+      "sourceFile": "art/vfx/shatterlight.py", "blendFile": ".local/vfx/ART-VFX-001-shatterlight/shatterlight.blend",
+      "previewFile": ".local/vfx/ART-VFX-001-shatterlight/preview.webm", "coverFile": ".local/vfx/ART-VFX-001-shatterlight/cover.png"
+    },
+    {
+      "id": "ART-VFX-002", "generator": "cinder", "titleZh": "绒焰信标", "titleEn": "Cinder Beacon",
+      "category": "火球", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "frames": [1, 72], "coverFrame": 53, "seed": 87202,
+      "loop": false, "stages": ["聚拢", "成形", "飞行", "散焰", "余烬"], "review": "待人工验收",
+      "sourceFile": "art/vfx/cinder.py", "blendFile": ".local/vfx/ART-VFX-002-cinder/cinder.blend",
+      "previewFile": ".local/vfx/ART-VFX-002-cinder/preview.webm", "coverFile": ".local/vfx/ART-VFX-002-cinder/cover.png"
+    },
+    {
+      "id": "ART-VFX-003", "generator": "rainline", "titleZh": "折返雨脉", "titleEn": "Returning Rainline",
+      "category": "落雷", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "frames": [1, 60], "coverFrame": 32, "seed": 87203,
+      "loop": false, "stages": ["预闪", "下落", "命中", "扩散", "熄灭"], "review": "待人工验收",
+      "sourceFile": "art/vfx/rainline.py", "blendFile": ".local/vfx/ART-VFX-003-rainline/rainline.blend",
+      "previewFile": ".local/vfx/ART-VFX-003-rainline/preview.webm", "coverFile": ".local/vfx/ART-VFX-003-rainline/cover.png"
+    },
+    {
+      "id": "ART-VFX-004", "generator": "tidal", "titleZh": "潮汐刻环", "titleEn": "Tidal Glyph Ring",
+      "category": "法阵", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "frames": [1, 96], "coverFrame": 58, "seed": 87204,
+      "loop": false, "stages": ["描绘", "点亮", "反向旋转", "抬升解体", "淡出"], "review": "待人工验收",
+      "sourceFile": "art/vfx/tidal.py", "blendFile": ".local/vfx/ART-VFX-004-tidal/tidal.blend",
+      "previewFile": ".local/vfx/ART-VFX-004-tidal/preview.webm", "coverFile": ".local/vfx/ART-VFX-004-tidal/cover.png"
+    },
+    {
+      "id": "ART-VFX-005", "generator": "astral_lance", "titleZh": "星髓贯流", "titleEn": "Astral Lance",
+      "category": "光束", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Shaper","skillZh":"天界光束","skillEn":"Celestial Beam","lookup":"celestialbeam/rig.ao","alias":"ShaperBeam","reason":"收束于左侧星核，沿固定方向持续照射，末端外溢后收尾。"},
+      "frames": [1, 96], "coverFrame": 47, "seed": 87205, "loop": false,
+      "stages": ["聚星","放束","持续贯流","熄束"], "stageStarts": [1,21,28,82], "markers": ["Gather","Ignite","Channel","Decay"],
+      "sourceFile": "art/vfx/bosses/astral_lance.py", "blendFile": ".local/vfx/ART-VFX-005-astral_lance/astral_lance.blend",
+      "previewFile": ".local/vfx/ART-VFX-005-astral_lance/preview.webm", "coverFile": ".local/vfx/ART-VFX-005-astral_lance/cover.png"
+    },
+    {
+      "id": "ART-VFX-006", "generator": "sunfall", "titleZh": "烁金连星", "titleEn": "Sunfall Triplet",
+      "category": "投射物", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Shaper","skillZh":"三连球","skillEn":"Golden Projectiles","lookup":"acceleratingprojectile/rig.ao","alias":"ShaperProjectile","reason":"三颗独立金色星体依次沿直线加速，各自留下熔光与命中环。"},
+      "frames": [1, 96], "coverFrame": 42, "seed": 87206, "loop": false,
+      "stages": ["聚能","三次发射","加速飞行","连续命中","残星"], "stageStarts": [1,13,27,49,80], "markers": ["Prime","Launch","Accelerate","Impact","Cinders"],
+      "sourceFile": "art/vfx/bosses/sunfall.py", "blendFile": ".local/vfx/ART-VFX-006-sunfall/sunfall.blend",
+      "previewFile": ".local/vfx/ART-VFX-006-sunfall/preview.webm", "coverFile": ".local/vfx/ART-VFX-006-sunfall/cover.png"
+    },
+    {
+      "id": "ART-VFX-007", "generator": "vault_break", "titleZh": "折天坠", "titleEn": "Vault Break",
+      "category": "打击", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Shaper","skillZh":"传送重击","skillEn":"Teleport Slam","lookup":"teleport_slam/teleport_slam.ao","alias":"ShaperSlam","reason":"起点坍缩，异地出现预兆，高处的星体急坠并向地面传递径向冲击。"},
+      "frames": [1, 84], "coverFrame": 49, "seed": 87207, "loop": false,
+      "stages": ["隐没","落点预警","再现下坠","砸地","碎屑沉降"], "stageStarts": [1,16,34,44,61], "markers": ["Vanish","Mark","Descend","Slam","Settle"],
+      "sourceFile": "art/vfx/bosses/vault_break.py", "blendFile": ".local/vfx/ART-VFX-007-vault_break/vault_break.blend",
+      "previewFile": ".local/vfx/ART-VFX-007-vault_break/preview.webm", "coverFile": ".local/vfx/ART-VFX-007-vault_break/cover.png"
+    },
+    {
+      "id": "ART-VFX-008", "generator": "star_sieve", "titleZh": "天幕漏星", "titleEn": "Star Sieve",
+      "category": "弹幕", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Shaper","skillZh":"弹幕阶段","skillEn":"Bullet Hell","lookup":"bullet_hell/projectile/projectile.ao","alias":"ShaperBulletHellProjectile","reason":"多方向直线弹丸分批掠过场地，内圈用独立防护罩展示阻挡与命中。"},
+      "frames": [1, 120], "coverFrame": 57, "seed": 87208, "loop": false,
+      "stages": ["护罩升起","多向弹幕","撞击护罩","尾波","护罩退场"], "stageStarts": [1,15,31,85,109], "markers": ["Shelter","Barrage","Deflect","LastWave","Clear"],
+      "sourceFile": "art/vfx/bosses/star_sieve.py", "blendFile": ".local/vfx/ART-VFX-008-star_sieve/star_sieve.blend",
+      "previewFile": ".local/vfx/ART-VFX-008-star_sieve/preview.webm", "coverFile": ".local/vfx/ART-VFX-008-star_sieve/cover.png"
+    },
+    {
+      "id": "ART-VFX-009", "generator": "cold_well", "titleZh": "蓝蚀寒井", "titleEn": "Cold Well",
+      "category": "地面", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Shaper","skillZh":"追踪异象与冰地","skillEn":"Volatile Anomaly","lookup":"super_blackhole/rig.ao","alias":"GravityWell","reason":"漂浮暗核沿弯道靠近触点，破裂后留下一片持续旋转的冰面。"},
+      "frames": [1, 120], "coverFrame": 68, "seed": 87209, "loop": false,
+      "stages": ["异象成形","弯道追踪","触地","冰涡驻留","消融"], "stageStarts": [1,12,45,55,97], "markers": ["Gather","Seek","Trigger","Pool","Thaw"],
+      "sourceFile": "art/vfx/bosses/cold_well.py", "blendFile": ".local/vfx/ART-VFX-009-cold_well/cold_well.blend",
+      "previewFile": ".local/vfx/ART-VFX-009-cold_well/preview.webm", "coverFile": ".local/vfx/ART-VFX-009-cold_well/cover.png"
+    },
+    {
+      "id": "ART-VFX-010", "generator": "rift_gate", "titleZh": "星涡裂隙", "titleEn": "Rift Gate",
+      "category": "传送门", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Shaper","skillZh":"召唤传送门","skillEn":"Summon Portal","lookup":"shaper_portal/rig.ao","alias":"","reason":"竖直通道由窄缝展开，光迹依次穿出，最后内缩破裂。"},
+      "frames": [1, 108], "coverFrame": 56, "seed": 87210, "loop": false,
+      "stages": ["撕开","裂隙展开","通道维持","闭合","爆散"], "stageStarts": [1,12,33,84,96], "markers": ["Tear","Open","Sustain","Close","Burst"],
+      "sourceFile": "art/vfx/bosses/rift_gate.py", "blendFile": ".local/vfx/ART-VFX-010-rift_gate/rift_gate.blend",
+      "previewFile": ".local/vfx/ART-VFX-010-rift_gate/preview.webm", "coverFile": ".local/vfx/ART-VFX-010-rift_gate/cover.png"
+    },
+    {
+      "id": "ART-VFX-011", "generator": "exile_pulse", "titleZh": "远界逐潮", "titleEn": "Exile Pulse",
+      "category": "时空", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Shaper","skillZh":"放逐脉冲","skillEn":"Banish Pulse","lookup":"banish_pulse/banish_pulse.ao","alias":"","reason":"球壳由施法点推向外沿，星尘弯卷回吸，表现区域空间切换。"},
+      "frames": [1, 84], "coverFrame": 38, "seed": 87211, "loop": false,
+      "stages": ["聚场","向外脉冲","空间扭转","余波"], "stageStarts": [1,21,37,62], "markers": ["Gather","Pulse","Warp","Echo"],
+      "sourceFile": "art/vfx/bosses/exile_pulse.py", "blendFile": ".local/vfx/ART-VFX-011-exile_pulse/exile_pulse.blend",
+      "previewFile": ".local/vfx/ART-VFX-011-exile_pulse/preview.webm", "coverFile": ".local/vfx/ART-VFX-011-exile_pulse/cover.png"
+    },
+    {
+      "id": "ART-VFX-012", "generator": "red_verdict", "titleZh": "绯红裁决", "titleEn": "Crimson Verdict",
+      "category": "光束", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Sirus","skillZh":"死亡连射","skillEn":"Die Beam","lookup":"spam_beam_final.ao","alias":"AtlasExileOrionSpammableBeamFinal","reason":"多次脉冲在间隙改变指向，最后一次加宽加长，落点保留熔痕。"},
+      "frames": [1, 96], "coverFrame": 68, "seed": 87212, "loop": false,
+      "stages": ["预瞄","密集连射","转向追击","终击","灼痕"], "stageStarts": [1,21,45,66,78], "markers": ["Aim","Burst","Track","Finisher","Scorch"],
+      "sourceFile": "art/vfx/bosses/red_verdict.py", "blendFile": ".local/vfx/ART-VFX-012-red_verdict/red_verdict.blend",
+      "previewFile": ".local/vfx/ART-VFX-012-red_verdict/preview.webm", "coverFile": ".local/vfx/ART-VFX-012-red_verdict/cover.png"
+    },
+    {
+      "id": "ART-VFX-013", "generator": "crossfire", "titleZh": "四极焚轮", "titleEn": "Cardinal Pyre",
+      "category": "光束", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Sirus","skillZh":"旋转四束","skillEn":"Rotating Beams","lookup":"orb_beam.ao","alias":"AtlasExileOrionBeamBombBeam","reason":"四道能流汇成一个中心，随后四束等角间隔的射线绕它旋转。"},
+      "frames": [1, 120], "coverFrame": 67, "seed": 87213, "loop": false,
+      "stages": ["四向汇聚","熔芯点燃","四束展开","旋扫","收束"], "stageStarts": [1,18,28,37,105], "markers": ["Converge","Fuse","Unfold","Rotate","Extinguish"],
+      "sourceFile": "art/vfx/bosses/crossfire.py", "blendFile": ".local/vfx/ART-VFX-013-crossfire/crossfire.blend",
+      "previewFile": ".local/vfx/ART-VFX-013-crossfire/preview.webm", "coverFile": ".local/vfx/ART-VFX-013-crossfire/cover.png"
+    },
+    {
+      "id": "ART-VFX-014", "generator": "caldera", "titleZh": "烬城天坠", "titleEn": "Caldera",
+      "category": "爆破", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Sirus","skillZh":"三环陨石迷宫","skillEn":"Meteor Maze","lookup":"meteor/meteor_200.ao","alias":"AtlasExileOrionMazeMeteor3Rings","reason":"三层同心障壁各有错开的出口，陨石朝中心坠落，冲击逐圈摧毁高墙。"},
+      "frames": [1, 120], "coverFrame": 74, "seed": 87214, "loop": false,
+      "stages": ["传入","三环筑墙","出口引导","陨石下落","落地爆破","熄灭"], "stageStarts": [1,9,31,65,79,103], "markers": ["Warp","Raise","Gates","Fall","Impact","Fade"],
+      "sourceFile": "art/vfx/bosses/caldera.py", "blendFile": ".local/vfx/ART-VFX-014-caldera/caldera.blend",
+      "previewFile": ".local/vfx/ART-VFX-014-caldera/preview.webm", "coverFile": ".local/vfx/ART-VFX-014-caldera/cover.png"
+    },
+    {
+      "id": "ART-VFX-015", "generator": "black_gale", "titleZh": "赤蚀风眼", "titleEn": "Black Gale",
+      "category": "风暴", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Sirus","skillZh":"移动风暴","skillEn":"Deatomisation Storm","lookup":"deathzone.ao","alias":"","reason":"黑色云带裹挟红色闪电，危险区随风眼移动，碎石向内升腾。"},
+      "frames": [1, 124], "coverFrame": 64, "seed": 87215, "loop": false,
+      "stages": ["风眼生长","云墙聚合","移动侵蚀","风眼瓦解"], "stageStarts": [1,17,37,101], "markers": ["Eye","Swell","Drift","Dissipate"],
+      "sourceFile": "art/vfx/bosses/black_gale.py", "blendFile": ".local/vfx/ART-VFX-015-black_gale/black_gale.blend",
+      "previewFile": ".local/vfx/ART-VFX-015-black_gale/preview.webm", "coverFile": ".local/vfx/ART-VFX-015-black_gale/cover.png"
+    },
+    {
+      "id": "ART-VFX-016", "generator": "fault_lane", "titleZh": "断狱长廊", "titleEn": "Fault Lane",
+      "category": "投射物", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Sirus","skillZh":"双墙走廊","skillEn":"Corridor","lookup":"death_projectile/death_projectile.ao","alias":"AtlasOrionCorridorBlast","reason":"两侧石墙限制可走区域，发射端交替投出两列熔弹，墙体依次沉降。"},
+      "frames": [1, 112], "coverFrame": 60, "seed": 87216, "loop": false,
+      "stages": ["双墙竖起","左右交替","弹道穿越","墙体崩散"], "stageStarts": [1,22,42,93], "markers": ["Raise","Alternate","Barrage","Collapse"],
+      "sourceFile": "art/vfx/bosses/fault_lane.py", "blendFile": ".local/vfx/ART-VFX-016-fault_lane/fault_lane.blend",
+      "previewFile": ".local/vfx/ART-VFX-016-fault_lane/preview.webm", "coverFile": ".local/vfx/ART-VFX-016-fault_lane/cover.png"
+    },
+    {
+      "id": "ART-VFX-017", "generator": "ember_rain", "titleZh": "烙星雨", "titleEn": "Ember Rain",
+      "category": "爆破", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Sirus","skillZh":"陨星雨","skillEn":"Rain of Stars","lookup":"destruction_assets/meteors/meteor_rain.ao","alias":"AtlasExileOrionMeteorRain","reason":"分批预告落点，灼热石核带着尾迹砸落，地面短暂留下焦痕。"},
+      "frames": [1, 112], "coverFrame": 49, "seed": 87217, "loop": false,
+      "stages": ["落点预警","错峰坠落","多次撞击","灼地","冷却"], "stageStarts": [1,14,26,76,95], "markers": ["Warn","Descend","Impact","Scorch","Cool"],
+      "sourceFile": "art/vfx/bosses/ember_rain.py", "blendFile": ".local/vfx/ART-VFX-017-ember_rain/ember_rain.blend",
+      "previewFile": ".local/vfx/ART-VFX-017-ember_rain/preview.webm", "coverFile": ".local/vfx/ART-VFX-017-ember_rain/cover.png"
+    },
+    {
+      "id": "ART-VFX-018", "generator": "false_suns", "titleZh": "伪日列阵", "titleEn": "False Suns",
+      "category": "光束", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Sirus","skillZh":"分身环与齐射","skillEn":"Clone Circle","lookup":"clone_trap_beam.ao","alias":"AtlasExileOrionCloneBeam","reason":"一圈抽象光源代替人物分身，多道细线标出威胁，主束揭示真实攻击方向。"},
+      "frames": [1, 96], "coverFrame": 59, "seed": 87218, "loop": false,
+      "stages": ["环形布阵","幻象聚能","真源指向","穿心射击","幻象消隐"], "stageStarts": [1,23,43,54,76], "markers": ["Form","Charge","Reveal","Fire","Dissolve"],
+      "sourceFile": "art/vfx/bosses/false_suns.py", "blendFile": ".local/vfx/ART-VFX-018-false_suns/false_suns.blend",
+      "previewFile": ".local/vfx/ART-VFX-018-false_suns/preview.webm", "coverFile": ".local/vfx/ART-VFX-018-false_suns/cover.png"
+    },
+    {
+      "id": "ART-VFX-019", "generator": "fissures", "titleZh": "逆涌地脉", "titleEn": "Fissure Choir",
+      "category": "地面", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Sirus","skillZh":"地面喷发","skillEn":"Doom Geysers","lookup":"doom_geyser_detonate_wave.ao","alias":"OrionGeyserDetonateWave","reason":"地裂沿地面延伸，波前扫过时逐个引爆向上的熔流。"},
+      "frames": [1, 104], "coverFrame": 62, "seed": 87219, "loop": false,
+      "stages": ["裂地","不稳定喷口","爆破波","依次喷发","冷却"], "stageStarts": [1,15,41,49,84], "markers": ["Fissure","Arm","Wave","Erupt","Settle"],
+      "sourceFile": "art/vfx/bosses/fissures.py", "blendFile": ".local/vfx/ART-VFX-019-fissures/fissures.blend",
+      "previewFile": ".local/vfx/ART-VFX-019-fissures/preview.webm", "coverFile": ".local/vfx/ART-VFX-019-fissures/cover.png"
+    },
+    {
+      "id": "ART-VFX-020", "generator": "parallax", "titleZh": "双星错位", "titleEn": "Stellar Parallax",
+      "category": "时空", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Shaper","skillZh":"瞬移与双影协击","skillEn":"Teleport and Echo","lookup":"instant_teleport/instant_teleport.ao","alias":"ShaperTeleportArrive","reason":"主星折叠后在远端再现，残影与主星交错发射。目录线索只指向瞬移，双影为协击演示。"},
+      "frames": [1, 108], "coverFrame": 58, "seed": 87220, "loop": false,
+      "stages": ["收拢","错位显形","双影交替","交叉命中","回收"], "stageStarts": [1,14,30,54,86], "markers": ["Fold","Shift","Alternate","Cross","Recall"],
+      "sourceFile": "art/vfx/bosses/parallax.py", "blendFile": ".local/vfx/ART-VFX-020-parallax/parallax.blend",
+      "previewFile": ".local/vfx/ART-VFX-020-parallax/preview.webm", "coverFile": ".local/vfx/ART-VFX-020-parallax/cover.png"
+    },
+    {
+      "id": "ART-VFX-021", "generator": "afterimage", "titleZh": "暗步断闪", "titleEn": "Afterimage",
+      "category": "光束", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Sirus","skillZh":"瞬移点射","skillEn":"Blink and Beam","lookup":"spam_beam.ao","alias":"AtlasExileOrionSpammableBeam","reason":"旧位置留下短暂的移动方向提示，新位置短蓄力后射出一次窄束。"},
+      "frames": [1, 76], "coverFrame": 46, "seed": 87221, "loop": false,
+      "stages": ["原地蓄势","瞬移","现身瞄准","单束命中","烟迹"], "stageStarts": [1,13,26,43,56], "markers": ["Charge","Blink","Aim","Fire","Fade"],
+      "sourceFile": "art/vfx/bosses/afterimage.py", "blendFile": ".local/vfx/ART-VFX-021-afterimage/afterimage.blend",
+      "previewFile": ".local/vfx/ART-VFX-021-afterimage/preview.webm", "coverFile": ".local/vfx/ART-VFX-021-afterimage/cover.png"
+    },
+    {
+      "id": "ART-VFX-022", "generator": "ruin_rail", "titleZh": "熔界长痕", "titleEn": "Ruin Rail",
+      "category": "地面", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Sirus","skillZh":"幻影蓄能轰击","skillEn":"Apparition Beam","lookup":"fusioned_nuke_beam.ao","alias":"AtlasExileOrionNukeBeam","reason":"多道能量在高空熔合，倾斜主束沿地面推进并留下持续的熔岩裂带。"},
+      "frames": [1, 108], "coverFrame": 60, "seed": 87222, "loop": false,
+      "stages": ["高空汇流","目标锁定","能量下击","地面贯穿","熔痕冷却"], "stageStarts": [1,22,39,46,76], "markers": ["Converge","Lock","Descend","Sweep","Scorch"],
+      "sourceFile": "art/vfx/bosses/ruin_rail.py", "blendFile": ".local/vfx/ART-VFX-022-ruin_rail/ruin_rail.blend",
+      "previewFile": ".local/vfx/ART-VFX-022-ruin_rail/preview.webm", "coverFile": ".local/vfx/ART-VFX-022-ruin_rail/cover.png"
+    },
+    {
+      "id": "ART-VFX-023", "generator": "fuse_field", "titleZh": "逐烬引爆", "titleEn": "Cinder Chain",
+      "category": "爆破", "author": "LocalExile-Art contributors", "version": "0.1.0", "status": "待验收",
+      "license": "MIT", "sourceLicense": "MIT", "relatedEffectIds": [], "review": "待人工验收",
+      "candidate": {"boss":"Sirus","skillZh":"地毯轰炸与连锁爆破","skillEn":"Volatile Carpet","lookup":"death_carpeting_wave.ao","alias":"AtlasExileOrionVolatileWave","reason":"先播撒数列火种，浮动的危险点受到横向波前触发后依次炸开。"},
+      "frames": [1, 112], "coverFrame": 70, "seed": 87223, "loop": false,
+      "stages": ["播撒","布雷","游走","触发波","连锁爆破","熄火"], "stageStarts": [1,16,34,53,59,94], "markers": ["Scatter","Arm","Drift","Trigger","Detonate","Clear"],
+      "sourceFile": "art/vfx/bosses/fuse_field.py", "blendFile": ".local/vfx/ART-VFX-023-fuse_field/fuse_field.blend",
+      "previewFile": ".local/vfx/ART-VFX-023-fuse_field/preview.webm", "coverFile": ".local/vfx/ART-VFX-023-fuse_field/cover.png"
+    }
+  ]
+}
