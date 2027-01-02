@@ -19,7 +19,7 @@ class EffectSourceTests(unittest.TestCase):
     def test_graph_dependencies_and_rgba_texture_are_portable(self):
         from PIL import Image
         with TemporaryDirectory() as temp:
-            root=Path(temp);folder=root/'result';folder.mkdir()
+            root=Path(temp).resolve();folder=root/'result';folder.mkdir()
             (root/'Art').mkdir();(root/'Metadata').mkdir()
             Image.new('RGBA',(2,2),(30,60,90,123)).save(root/'Art/map.png')
             graph=dict(nodes=[dict(type='SampleTexture',index=0,parameters=[dict(path='Art/map.png')])])

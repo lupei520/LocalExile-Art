@@ -12,7 +12,7 @@ class Bridge(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.root = Path(tmp.name)
+        self.root = Path(tmp.name).resolve()
 
     def test_relocated_batch_keeps_subdirectory(self):
         a = references.old_skin('Z:/previous/path/art2/Art/portal/Entrance.SM')
