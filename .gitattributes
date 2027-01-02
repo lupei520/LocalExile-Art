@@ -5,3 +5,4 @@
 *.png binary
 *.blend binary
 *.jpg binary
+converter/vfxbridge/__init__.py export-subst

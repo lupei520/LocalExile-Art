@@ -1,0 +1,4 @@
+# Python dependencies for native import and geometry comparisons.
+# Blender, AssetPipeline and B2P are separate local tools. See docs/guide.md.
+numpy>=1.24
+Pillow>=10

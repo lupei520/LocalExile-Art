@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Reference Include="LocalExile.Client.Waypoint" HintPath="$(LeHost)/LocalExile.Client.Waypoint.dll" />
+    <Reference Include="LocalExile.Client.AssetPipeline" HintPath="$(LeHost)/LocalExile.Client.AssetPipeline.dll" />
+    <Reference Include="LocalExile.Client.Sdk" HintPath="$(LeHost)/LocalExile.Client.Sdk.dll" />
+    <Reference Include="GameServer.Gateway" HintPath="$(LeGateway)/GameServer.Gateway.dll" />
+    <Reference Include="GameServer.Modding" HintPath="$(LeGateway)/GameServer.Modding.dll" />
+    <Reference Include="GameServer.Core" HintPath="$(LeGateway)/GameServer.Core.dll" />
+    <Reference Include="Microsoft.CodeAnalysis" HintPath="$(LeGateway)/Microsoft.CodeAnalysis.dll" />
+    <Reference Include="Microsoft.CodeAnalysis.CSharp" HintPath="$(LeGateway)/Microsoft.CodeAnalysis.CSharp.dll" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>往返工程库 · Exile Art</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0e14;--fg:#eef2f4;--sub:#a3b1bf;--lime:#c0f681;--line:#2b3643}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.62 'Microsoft YaHei UI',system-ui,sans-serif}main{max-width:1536px;padding:32px 4vw 72px;margin:auto}
+header,.bar,.filters,.key,.downloads,dialog footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid var(--line);padding-bottom:18px}header strong,.key,small,.shot span{font:600 12px/1.35 Consolas,monospace;letter-spacing:.055em}header strong{font-size:16px;color:var(--lime);letter-spacing:.12em}a{color:var(--fg);text-underline-offset:4px;text-decoration-color:#677483}a:hover,summary:hover{color:var(--lime)}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,3.8vw,50px);letter-spacing:-.04em;margin:24px 0 4px}h1 span{display:inline-block;vertical-align:middle;font-size:14px;margin-left:16px;background:#1b2c20;color:var(--lime);letter-spacing:0;padding:4px 12px;border-radius:6px}p,summary,.key,.count{color:var(--sub);font-size:14px}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0 16px;border:1px solid var(--line);border-radius:10px;background:#111821}.stats div{padding:16px 24px;color:var(--sub);font-size:13px}.stats div+div{border-left:1px solid var(--line)}.stats b{display:block;font:500 clamp(21px,2.3vw,34px) Consolas,monospace;color:var(--fg)}summary{cursor:pointer}.intro{padding:8px 0}.intro p{max-width:90ch;margin-top:9px}
+.bar{margin:18px 0;flex-wrap:wrap}.filters{gap:4px;flex-wrap:wrap;justify-content:flex-start}button,input{font:inherit;cursor:pointer;background:transparent;color:var(--sub);border:1px solid transparent;border-radius:6px;padding:8px 14px}input{cursor:text;background:#121a25;border-color:var(--line);width:min(310px,100%);color:var(--fg)}button:hover{color:var(--fg);background:#253040}button[aria-pressed=true]{background:var(--lime);color:var(--bg);font-weight:600}:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(306px,100%),1fr));gap:18px;align-items:start}article{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#121a24}article:hover{border-color:#4c627a}article[hidden]{display:none}.shot{display:block;position:relative;width:100%;cursor:zoom-in;padding:0;border:0;background:#0c1825;overflow:hidden;border-radius:0}.shot span{position:absolute;right:12px;bottom:9px;color:#bbc9d7}.shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}section{padding:17px 18px 14px}.key b{color:var(--lime);font-weight:500}h2{font-size:22px;margin:5px 0}section p,article summary,article details{font-size:13px}article details{border-top:1px solid var(--line);margin-top:15px;padding-top:11px}article details p{margin:7px 0}.downloads{margin-top:17px}.downloads a{flex:1;text-align:center;text-decoration:none;padding:9px 0;border-radius:6px;background:#263441;font-size:13px;white-space:nowrap}.downloads a:first-child{color:#152312;background:var(--lime);font-weight:600}.downloads a:hover{filter:brightness(1.13)}small{font-size:11px;letter-spacing:0}dialog{padding:0;border:1px solid var(--line);border-radius:12px;background:var(--bg);width:min(920px,94vw)}dialog::backdrop{background:#02050ad9}dialog img{display:block;width:100%;max-height:76vh;object-fit:contain}dialog footer{padding:8px 16px}#empty{margin:48px 0;text-align:center}
+@media(max-width:720px){main{padding-top:18px}.stats{grid-template-columns:1fr 1fr}.stats div{padding:13px 16px}.stats div:nth-child(3){border:0}.bar{gap:13px}.filters{width:100%}.filters button{padding:7px 11px;font-size:14px}input{width:75%}header a{font-size:13px}h1 span{margin-left:8px;font-size:12px}}
+</style>
+<main>
+<header><strong>EXILE ART</strong><a href="<!--REPORT-->">查看汇总数据 ↗</a></header>
+<h1>往返工程库<span><!--COUNT--> 件通过检查</span></h1>
+<p>选择「编辑工程」下载分层 ZIP，完整解压后打开 preview/preview.blend。修改各层并保存，再用 recipe.json 导出。</p>
+<div class="stats"><div><b><!--LAYERS--></b>同步动画层</div><div><b><!--VERTICES--></b>两次回读顶点数</div><div><b><!--SAMPLES--></b>分层采样时刻</div><div><b><!--FILES--></b>原生文件</div></div>
+<details class="intro"><summary>检查范围与两种 ZIP 的区别</summary><p>封面由 Blender 同步预览实渲，相机与辉光为估算值。编辑工程包含可编辑的 .blend、配方和链接预览。重建原生包是第二次导出的 native.zip，可直接导回美术转换器。两种包用途不同。</p><p>逐层检查三角形角点、骨骼、权重、UV、法线、动作、事件和材质，按整数帧及半帧比较世界坐标与包围盒。本批次有 <!--CHANGES--> 份文件字节不同，具体扩展名见汇总数据。通过表示各项误差在设定范围内，未验证游戏客户端画面。</p></details>
+<div class="bar"><div class="filters"><button aria-pressed="true" data-mode="all">全部</button><button aria-pressed="false" data-mode="vfx">特效</button><button aria-pressed="false" data-mode="spell">法术</button><button aria-pressed="false" data-mode="multi">多层工程</button></div><input type="search" aria-label="搜索作品" placeholder="搜索中文名或作品编号"><span role="status" class="count"></span></div>
+<div class="grid"><!--ART--></div><p id="empty" hidden>没有匹配的作品，请修改搜索词或切换分类。</p>
+</main>
+<dialog aria-label="实渲封面"><img alt=""><footer><b></b><button>关闭</button></footer></dialog>
+<script>
+const $=q=>document.querySelector(q),cards=[...document.querySelectorAll('article')],buttons=[...document.querySelectorAll('[data-mode]')];
+let mode='all';
+function filter(){const term=$('input').value.trim().toLowerCase(); let n=0;for(const card of cards){const {group,uid,layers}=card.dataset;const match=mode==='all'||mode===group||(mode==='multi'&&+layers>1);card.hidden=!match||!(uid+' '+card.querySelector('h2').textContent).toLowerCase().includes(term);if(!card.hidden)n++;}$('.count').textContent=n+' / '+cards.length+' 件';$('#empty').hidden=!!n;}
+for (const b of buttons) b.onclick=()=>{mode=b.dataset.mode;buttons.forEach(o=>o.setAttribute('aria-pressed',o===b));filter()};
+$('input').oninput=filter;filter();
+const d=$('dialog');$('dialog button').onclick=()=>d.close();
+for(const card of cards)card.querySelector('.shot').onclick=()=>{const img=card.querySelector('img');$('dialog img').src=img.src;$('dialog img').alt=img.alt;$('dialog b').textContent=card.dataset.uid+' · '+card.querySelector('h2').textContent+' · '+card.querySelector('.shot span').textContent;d.showModal()};
+</script></html>

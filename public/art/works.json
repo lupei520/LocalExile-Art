@@ -136,9 +136,10 @@
       "generator": "astral_lance",
       "titleZh": "星髓贯流",
       "titleEn": "Astral Lance",
+      "nativeSurfaceBake": true,
       "category": "光束",
       "author": "LocalExile-Art contributors",
-      "version": "0.1.0",
+      "version": "0.4.0",
       "status": "待验收",
       "license": "MIT",
       "sourceLicense": "MIT",
@@ -150,7 +151,7 @@
         "skillEn": "Celestial Beam",
         "lookup": "celestialbeam/rig.ao",
         "alias": "ShaperBeam",
-        "reason": "收束于左侧星核，沿固定方向持续照射，末端外溢后收尾。"
+        "reason": "金屑向暗星收拢；持续阶段蓝色云带与金色能量片从球头向束身输送，原生回读保留几何运动和 UV 滚动，熄束后留下余火。"
       },
       "frames": [
         1,
@@ -189,7 +190,7 @@
       "titleEn": "Sunfall Triplet",
       "category": "投射物",
       "author": "LocalExile-Art contributors",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "待验收",
       "license": "MIT",
       "sourceLicense": "MIT",
@@ -201,7 +202,7 @@
         "skillEn": "Golden Projectiles",
         "lookup": "acceleratingprojectile/rig.ao",
         "alias": "ShaperProjectile",
-        "reason": "三颗独立金色星体依次沿直线加速，各自留下熔光与命中环。"
+        "reason": "按本地原生分层球壳和用户实机参考重做：暗色星空球核、柠檬金薄边、不规则外缘电弧与短金雾，三颗球依次加速飞行并消散。完整游戏动作时序仍待验收。"
       },
       "frames": [
         1,
@@ -234,7 +235,8 @@
       "sourceFile": "art/vfx/bosses/sunfall.py",
       "blendFile": "public/art/ART-VFX-006.blend",
       "previewFile": "public/art/ART-VFX-006.webm",
-      "coverFile": "public/art/ART-VFX-006.png"
+      "coverFile": "public/art/ART-VFX-006.png",
+      "nativeSurfaceBake": true
     },
     {
       "id": "ART-VFX-007",
@@ -243,7 +245,7 @@
       "titleEn": "Vault Break",
       "category": "打击",
       "author": "LocalExile-Art contributors",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "待验收",
       "license": "MIT",
       "sourceLicense": "MIT",
@@ -255,7 +257,7 @@
         "skillEn": "Teleport Slam",
         "lookup": "teleport_slam/teleport_slam.ao",
         "alias": "ShaperSlam",
-        "reason": "起点坍缩，异地出现预兆，高处的星体急坠并向地面传递径向冲击。"
+        "reason": "依据用户提供的砸地前与落地共七张参考，重做大片黑色星空幕布隐没、异地现身、冷蓝白分叉电弧；落地爆出高耸黑色撕裂条带、厚紫蓝冲击壳、暗星冲击筒与贴地暗雾，辅以紫色符纹。原创几何和九张内嵌贴图，仍待实机逐帧验收。"
       },
       "frames": [
         1,
@@ -265,30 +267,31 @@
       "seed": 87207,
       "loop": false,
       "stages": [
-        "隐没",
-        "落点预警",
-        "再现下坠",
-        "砸地",
-        "碎屑沉降"
+        "黑幕隐没",
+        "传送间隔",
+        "现身蓄击",
+        "砸地符纹",
+        "余波消散"
       ],
       "stageStarts": [
         1,
         16,
-        34,
+        25,
         44,
         61
       ],
       "markers": [
         "Vanish",
-        "Mark",
-        "Descend",
+        "Transit",
+        "Reappear",
         "Slam",
-        "Settle"
+        "Dissipate"
       ],
       "sourceFile": "art/vfx/bosses/vault_break.py",
       "blendFile": "public/art/ART-VFX-007.blend",
       "previewFile": "public/art/ART-VFX-007.webm",
-      "coverFile": "public/art/ART-VFX-007.png"
+      "coverFile": "public/art/ART-VFX-007.png",
+      "nativeSurfaceBake": true
     },
     {
       "id": "ART-VFX-008",

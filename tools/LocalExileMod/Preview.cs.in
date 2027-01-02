@@ -1,0 +1,39 @@
+// LocalExile-Art · generated preview command. No gameplay or skill changes.
+public sealed class LocalArtPreview : IMod
+{
+    const string CommandName = "@COMMAND@";
+    const double Seconds = @SECONDS@;
+    static readonly string[] Layers = [@LAYERS@];
+    long ready;
+
+    public void Load(IModContext mod) => GameEvents.Command(mod.Manifest.Id, CommandName,
+        "/" + CommandName + " [scale 0.1-100] · @WORK@", Play);
+
+    async Task Play(Player p, string[] args)
+    {
+        float scale = 10;
+        if (args.Length > 1 || (args.Length == 1 && (!float.TryParse(args[0],
+            System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture,
+            out scale) || !float.IsFinite(scale) || scale < 0.1f || scale > 100)))
+        {
+            await p.Commands!.Reply("/" + CommandName + " [scale 0.1-100]");
+            return;
+        }
+        var instance = p.Instance;
+        if (instance is null || p.LeavingArea || p.PendingTransfer is not null || instance.PlayersExcept(p.Id).Any())
+        {
+            await p.Commands!.Reply("LocalExile-Art: enter an area alone to preview.");
+            return;
+        }
+        long now = Environment.TickCount64;
+        long previous = Interlocked.Read(ref ready);
+        if (now < previous || Interlocked.CompareExchange(ref ready, now + (long)(Seconds * 1000), previous) != previous)
+        {
+            await p.Commands!.Reply("LocalExile-Art: wait for the previous preview to finish.");
+            return;
+        }
+        var at = p.Walk.Position(Game.AreaTime(p));
+        var ids = await Task.WhenAll(Layers.Select(ao => Game.PlayEffect(p, ao, at, Seconds, scale)));
+        await p.Commands!.Reply($"@WORK@: requested {ids.Count(id => id != 0)}/{ids.Length} layers.");
+    }
+}

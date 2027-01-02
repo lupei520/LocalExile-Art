@@ -82,3 +82,21 @@
   #viewer.comparing #player:not(:fullscreen) .stage video{max-height:max(115px,95dvh - 158px)}
   #sourceHint{display:none}
 }
+#creator{width:min(540px,96vw);max-height:92dvh;overflow:auto;background:var(--surface);color:var(--text);border:1px solid var(--stroke);border-radius:16px;padding:0}
+#createForm,#createForm label,#createForm details[open]{display:grid;gap:9px;min-width:0}
+#createForm{padding:0 22px 22px;gap:14px}#createForm p{margin:0;color:var(--muted)}#createForm summary{cursor:pointer;color:var(--accent)}
+#createForm input{width:100%;min-width:0;padding:9px;background:var(--bg);border:1px solid var(--stroke);border-radius:7px}
+#createForm input::file-selector-button{background:var(--surface);color:var(--accent);border:0;padding:6px 10px;margin-right:10px;cursor:pointer}
+#createForm .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#clipPreview{width:100%;max-height:24dvh;background:#08090c;border-radius:8px}
+#installWork{justify-content:center}#creatorMessage{font-size:13px}#createWork{color:var(--accent)}
+@media(max-width:680px){.toolbar:has(#createWork:not([hidden])){display:flex;flex-wrap:wrap;gap:6px;width:100%}#createWork{padding-inline:8px}}
+#lePanel{margin:14px 0 10px;border-radius:10px;border:1px solid var(--stroke);background:#16191e;overflow-wrap:anywhere}
+#lePanel summary{cursor:pointer;padding:11px 14px;font-weight:600;color:var(--accent);line-height:23px}
+#lePanel summary::marker{font-size:12px}#leBadge{float:right;color:var(--muted);font-weight:400;font-size:12px}
+.leBody{padding:0 14px 14px;display:grid;gap:10px}.leBody p{margin:0;line-height:1.65}
+#leTarget,#leNotice{font-size:12px;color:var(--muted)}#leTarget{font-family:monospace}
+.leTitle,.leButtons,#leCmdRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.leTitle,#leCmdRow{justify-content:space-between}
+#leCmd{color:var(--accent);font-size:16px;user-select:all}#leTrust{cursor:pointer;font-size:13px}#trustBlend{accent-color:var(--accent)}
+#lePanel .box,#lePanel .primary{font-size:13px;padding:6px 12px;min-height:34px}.leButtons:empty{display:none}
+#leAction:disabled{opacity:.5;cursor:default}#lePanel[aria-busy=true] #leText{color:var(--accent)}
+@media(max-width:460px){#lePanel summary{padding:9px 10px;font-size:13px}.leBody{padding:0 10px 10px}#lePanel .box,#lePanel .primary{padding:6px 8px}#leBadge{font-size:11px}}

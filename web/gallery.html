@@ -27,6 +27,7 @@
       <button class="box" id="nativeOnly" aria-pressed="false" aria-controls="grid" title="仅显示可对照原作与回读、下载原生包的作品"><i data-i="package"></i>只看原生包<span id="nativeCount">…</span></button>
     </div>
     <div class="toolbar">
+      <button class="box" id="createWork" hidden><i data-i="upload"></i>导入作品</button>
       <button class="box" id="toggle"><i data-i="pause"></i>全部暂停</button>
       <label class="box selectbox" aria-label="播放倍速"><select id="speed" aria-label="播放倍速"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select><i data-i="down"></i></label>
       <div class="layouts" role="group" aria-label="布局">
@@ -83,6 +84,23 @@
       <a class="box" id="saveRig" download hidden><i data-i="download"></i>回读工程</a>
       <a class="box" id="savePackage" download hidden><i data-i="download"></i>原生包 ZIP</a>
     </div>
+    <details id="lePanel" hidden>
+      <summary><span>Local Exile · 游戏内试放</span><span id="leBadge"></span></summary>
+      <div class="leBody">
+        <div class="leTitle"><strong id="leTitle"></strong><button class="box" id="copyWork">复制作品 ID</button></div>
+        <p id="leText" role="status" aria-live="polite"></p>
+        <p id="leTarget" hidden></p>
+        <input id="attachBlend" type="file" accept=".blend" hidden>
+        <label id="leTrust" hidden><input type="checkbox" id="trustBlend">这是我信任的本地工程，允许 Blender 读取并转换</label>
+        <div id="leCmdRow" hidden><code id="leCmd"></code><button class="box" id="copyCmd">复制试放命令</button></div>
+        <div class="leButtons">
+          <button class="primary" id="leAction" hidden></button>
+          <a class="box" id="leDownload" hidden download><i data-i="download"></i>双端 Mod ZIP</a>
+          <button class="box" id="leCancel" hidden>取消</button>
+        </div>
+        <p id="leNotice">仅供本机 Local Exile 使用。试放不绑定技能，安装后须重启 Gateway 和客户端。</p>
+      </div>
+    </details>
     <div class="detail-actions"><div id="by"></div>
       <a class="box" id="lookup" href="/catalog" hidden><i data-i="db"></i><span>查找相关资源</span></a>
       <a class="box" id="saveVid" download><i data-i="download"></i>WebM</a>
@@ -97,6 +115,23 @@
   <p>点击卡片可放大、逐帧查看、按阶段定位或下载工程。<a href="https://github.com/lupei520/LocalExile-Art/releases" target="_blank" rel="noopener noreferrer">从 GitHub 下载更多原创动效 ↗</a></p>
   <p id="nativeHelp" hidden>选择“只看原生包”可筛出有回读预览的作品。打开“同步对照”，即可在同一时间轴上慢放或逐帧比较两段动画。回读是从原生包近似重建的动画，游戏内效果可能不同。</p>
   <p>作品收藏保存在当前浏览器，可导出为 JSON。资源路径收藏在索引页单独管理。</p></div>
+</dialog>
+<dialog id="creator" aria-labelledby="creatorTitle">
+  <div class="viewer-head"><h2 id="creatorTitle">导入玩家作品</h2><button class="round" id="exitCreator" aria-label="关闭导入"><i data-i="close"></i></button></div>
+  <form id="createForm">
+    <p>仅保存到本机。选择原创动画，暂停在喜欢的画面作为封面。想在 Local Exile 试放，请同时选择 Blender 工程。</p>
+    <label>预览视频 · WebM<input id="clipInput" type="file" accept=".webm" required></label>
+    <video id="clipPreview" controls muted playsinline hidden></video>
+    <div class="pair"><label>作品名<input name="title" maxlength="80" required placeholder="流火回旋"></label><label>作者<input name="author" maxlength="80" required placeholder="你的昵称"></label></div>
+    <div class="pair"><label>分类<input name="category" maxlength="16" placeholder="例如：火焰"></label><label>渲染帧率<input name="fps" type="number" value="24" min="1" max="120" required></label></div>
+    <label>Blender 工程 · 游戏试放需要<input id="projectInput" type="file" accept=".blend"></label>
+    <details><summary>可选 · 技能关联与作品标识</summary>
+    <label>候选技能<input name="skill" maxlength="80" placeholder="例如：Fireball"></label>
+    <label>自定义标识（自动加 MOD- 前缀）<input name="key" maxlength="44" placeholder="留空按作者和作品名生成"></label>
+    </details>
+    <p id="creatorMessage" role="status">视频最长 10 分钟，文件合计限 64 MiB。</p>
+    <button class="primary" type="submit" id="installWork">使用当前帧作封面并导入</button>
+  </form>
 </dialog>
 <div id="toast" role="status" hidden></div>
 </body></html>

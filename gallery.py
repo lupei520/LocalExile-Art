@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import argparse
+import creator
+import localexile
+import localexile_api
 import errno
 from hashlib import sha256
 from http.client import HTTPConnection, HTTPException
@@ -23,6 +26,11 @@ except ModuleNotFoundError as err:
     browse = None
 
 bridge_library = browse.bridge_library if browse else None
+if not bridge_library:
+    try:
+        from converter.vfxbridge import library as bridge_library
+    except ModuleNotFoundError:
+        pass
 
 STATIC = {'/gallery':('gallery.html','text/html'), '/gallery/':('gallery.html','text/html'),
           '/gallery.css':('gallery.css','text/css'), '/gallery.js':('gallery.js','text/javascript'),
@@ -38,7 +46,8 @@ INKS={'ember':'火焰','fire':'火焰','ice':'冰霜','tide':'冰霜','storm':'�
 def _instance_id():
     # Reuse the same browser origin (and its favourites) only for this checkout and server code.
     h = sha256(str(ROOT).encode())
-    for mod in (__file__, bridge_library.__file__ if bridge_library else None, browse.__file__ if browse else None):
+    h.update(str(localexile.DEFAULT_GAME).encode())
+    for mod in (__file__, creator.__file__, localexile.__file__, localexile_api.__file__, bridge_library.__file__ if bridge_library else None, browse.__file__ if browse else None):
         if mod:
             h.update(Path(mod).read_bytes())
     return h.hexdigest().encode('ascii')
@@ -48,6 +57,7 @@ INSTANCE = _instance_id()
 
 
 def load_sources():
+    yield from creator.sources(ROOT)
     # The score can grow while a set of renders is in flight. Only ready files appear.
     packs = sorted((ROOT/'public/art/spells').glob('*/works.json'))
     for rel in ('public/art/works.json', *packs, 'art/vfx/works.json','art/spells/works.json','.local/spells/works.json'):
@@ -71,7 +81,7 @@ def load_sources():
 def allowed_file(raw, suffix):
     if not isinstance(raw,str) or not raw:return None
     p=(ROOT/raw).resolve()
-    if p.suffix.lower()!=suffix or not any(p.is_relative_to(ROOT/r) for r in ('.local/spells','.local/vfx','public/art')):
+    if p.suffix.lower()!=suffix or not any(p.is_relative_to(ROOT/r) for r in ('.local/spells','.local/vfx','public/art','.local/player')):
         return None
     if p.is_file() and p.stat().st_size>0:return p
     return None
@@ -86,6 +96,7 @@ def normalize(work, fps):
     category=work.get('category','其他');candidate=work.get('candidate',{}) or {}
     tags=[category,INKS.get(work.get('ink')),{'火球':'火焰','落雷':'雷电','连锁':'雷电','光环':'增益'}.get(category)]
     if candidate.get('boss'):tags.append('首领')
+    if key.startswith('MOD-'):tags.append('玩家自制')
     if work.get('motion')=='fireball':tags.extend(['投射物','爆破'])
     if work.get('generator')=='cinder':tags.extend(['投射物','爆破'])
     frames=work.get('frames',[1,64]);last=int(frames[1])-int(frames[0])+1
@@ -120,7 +131,7 @@ class Library:
                 if not result:continue
                 item,files=result;uid=item['id']
                 if uid in candidates:item['path']=candidates[uid]
-                if bridge_library:bridge_library.attach(item,files)
+                if bridge_library:bridge_library.attach(item,files,state=ROOT/'.local/bridge')
                 data[uid]=item
                 for fmt,f in files.items():
                     if f:paths[f'/media/{uid}/{fmt}']=(f,fmt)
@@ -157,6 +168,11 @@ class GalleryHandler(browse.Handler if browse else BaseHTTPRequestHandler):
 
     def do_HEAD(self):self.do_GET()
 
+    def do_POST(self):
+        if self.path.startswith(localexile_api.BASE):
+            return self.server.mods.handle(self)
+        return creator.receive(self,ROOT)
+
     def route(self):
         port=self.server.server_port
         if self.headers.get('Host','').lower() not in ('localhost','127.0.0.1',f'localhost:{port}',f'127.0.0.1:{port}'):
@@ -166,6 +182,17 @@ class GalleryHandler(browse.Handler if browse else BaseHTTPRequestHandler):
         except ValueError:return self.send_error(400)
         if url.scheme or url.netloc:return self.send_error(400)
         path=url.path
+        if path.startswith(localexile_api.BASE):
+            return self.server.mods.handle(self)
+        if path.startswith('/api/v1/player-works/'):
+            uid=path.rsplit('/',1)[1]
+            if path!='/api/v1/player-works/'+uid or not uid.startswith('MOD-'):
+                return self.send_error(404)
+            try:
+                item,_=localexile.resolve_work(self.server.library,uid)
+            except ValueError:
+                return localexile_api.respond(self,{'error':'没有找到作品'},404)
+            return localexile_api.respond(self,{'schemaVersion':1,'item':item,'url':'/?work='+uid})
         if path=='/api/gallery-instance':
             return self.content(INSTANCE, 'text/plain')
         if path=='/': path='/gallery'
@@ -189,7 +216,7 @@ class GalleryHandler(browse.Handler if browse else BaseHTTPRequestHandler):
     def content(self, data,mime):
         self.send_response(200);self.send_header('Content-Type',mime)
         self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store')
-        self.send_header('Content-Security-Policy',"default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
+        self.send_header('Content-Security-Policy',"default-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'")
         self.send_header('X-Content-Type-Options','nosniff');self.send_header('Referrer-Policy','no-referrer');self.end_headers()
         if self.command!='HEAD':self.wfile.write(data)
 
@@ -201,11 +228,13 @@ class GalleryHandler(browse.Handler if browse else BaseHTTPRequestHandler):
                 self.send_response(416);self.send_header('Content-Range',f'bytes */{size}');self.end_headers();return
             self.send_response(206 if ran else 200)
             if ran:self.send_header('Content-Range',f'bytes {a}-{b}/{size}')
-            mime=FORMATS[kind][2] if kind in FORMATS else bridge_library.MEDIA[kind][1]
+            mime='application/zip' if kind=='modzip' else FORMATS[kind][2] if kind in FORMATS else bridge_library.MEDIA[kind][1]
             self.send_header('Content-Type',mime);self.send_header('Accept-Ranges','bytes')
             self.send_header('Content-Length',str(b-a+1));self.send_header('Cross-Origin-Resource-Policy','same-origin')
             self.send_header('Cache-Control','private, max-age=86400');self.send_header('X-Content-Type-Options','nosniff')
-            if kind in ('blend','rig','package'):
+            if kind=='modzip':
+                self.send_header('Content-Disposition',f'attachment; filename="{path.stem}-LocalExile.zip"')
+            elif kind in ('blend','rig','package'):
                 suffix={'blend':'.blend','rig':'-roundtrip.blend','package':'-native.zip'}[kind]
                 self.send_header('Content-Disposition',f'attachment; filename="{self.path.split("/")[2]}{suffix}"')
             self.end_headers()
@@ -223,6 +252,7 @@ class GalleryServer(ThreadingHTTPServer):
     allow_reuse_address = sys.platform != 'win32'
     def __init__(self,port):
         self.library=Library()
+        self.mods=localexile_api.LocalApi(localexile.Integration(ROOT))
         if browse:
             self.db_path=browse.catalog.DB;self.preview_root=browse.PREVIEWS
         super().__init__(('127.0.0.1',port),GalleryHandler)

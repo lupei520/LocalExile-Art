@@ -36,13 +36,31 @@ python -X utf8 gallery.py --open
 
 收藏保存在当前浏览器，可以导出 JSON。更新作品后点击页脚“刷新作品”。若数量不变，检查文件是否位于 public/art/spells/主题目录/works.json，避免多套一层目录。
 
+## 导入自己的作品，在 Local Exile 里试放
+
+这个项目为喜欢 POE 1 的玩家免费提供 Mod 创作工具，由社区非营利维护。双击 **启动特效库.cmd**，点「导入作品」选 WebM 和昵称，暂停选封面。可同时添加自己的 Blender 工程，也能随后在详情补充。玩家作品仅保存在本机，按作者、作品 ID 或候选技能可搜到。
+
+装有 Local Exile 开发环境时，在作品详情展开 **Local Exile · 游戏内试放**，生成并检查双端包，选择下载或安装。安装后重启 Gateway 和本地客户端，在独处地图输入页面上的试放命令，例如碎光弧使用 `/vfx001`。详见[玩家接入、试装与卸载](PLAYER-MODS.md)。这项功能在源码版提供，已发布的 v0.2.0 离线 ZIP 只用于浏览和编辑。
+
+## 本地工作台
+
+**第一次使用**可在美术转换器中选「多层同步预览」，留空输入，点「生成双层示例」。只需 Python 与 Blender，即可打开三秒循环的「潮汐星盘」、单独编辑各层，再打包带走。使用命令行可以在仓库根目录运行以下命令。
+
+~~~powershell
+python -B -X utf8 bridge.py demo --out .local/tutorial/dial
+~~~
+
+拿到 `project.zip` 时选「包检查与解压」。拿到 `native.zip` 时选「原生资源 → Blender」。前者是可编辑的工程，后者需要本机原生工具解码。转换器支持保留无骨骼动画的静态 PNG 贴图和 UV，具体接线及限制见[材质说明](converter/docs/guide.md#无骨骼动画的贴图与限制)。
+
+在 Windows 上双击 [启动Blender工作台.cmd](converter/启动Blender工作台.cmd)，进入 3D 视图的 **N → POE** 侧栏，导入本地原生包或导出当前场景副本。也可以用 [打开美术转换器.cmd](converter/打开美术转换器.cmd) 批量处理配方、复检 ZIP，用 [启动特效库.cmd](启动特效库.cmd) 逐帧对照原作和回读动画。首次使用请先看[美术互转指南](converter/docs/guide.md)中的依赖与适用范围。
+
 ## 原创制作与项目进度
 
 项目贡献者使用 AI 在 Blender 中创建几何、材质、关键帧与镜头。预览均来自对应工程，1280 × 720、24 fps、无音轨。打开 .blend 后按 F12 查看带发光合成的画面。重建方法见 [基础动作](art/vfx/README.md)、[首领动效](art/vfx/BOSSES.md) 和 [法术图鉴](art/spells/README.md)。
 
 608 件法术作品覆盖 26 类动作，另有 19 件首领作品、4 件基础习作，共 41,184 帧。1,188 条法术记录存在候选关联。**技能关联仍待人工验收**，作品数不代表 POE 1 的独立效果总数或覆盖率。
 
-[合作开发协议](CONTRIBUTING.md)列出 F01 至 F08 的功能、验收方法和 Blender 交付清单。可通过 [Issue 认领任务](https://github.com/lupei520/LocalExile-Art/issues/new/choose)，提交时使用 [PR 模板](.github/pull_request_template.md)。
+[合作开发协议](CONTRIBUTING.md)列出 F01 至 F10 的功能、验收方法和 Blender 交付清单。可通过 [Issue 认领任务](https://github.com/lupei520/LocalExile-Art/issues/new/choose)，提交时使用 [PR 模板](.github/pull_request_template.md)。
 
 ## 生成本地索引
 

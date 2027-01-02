@@ -63,7 +63,7 @@ function saveUrl(){
 }
 function view(mode){layout=mode;grid.dataset.mode=mode;document.querySelectorAll('[data-view]').forEach(n=>n.setAttribute('aria-pressed',n.dataset.view===mode));write('layout',mode)}
 document.querySelectorAll('[data-view]').forEach(n=>n.onclick=()=>view(n.dataset.view));view(layout);
-const pinned=['全部','刀光','火焰','雷电','法阵','冰霜','投射物','爆破','光束','混沌','首领'];
+const pinned=['全部','玩家自制','刀光','火焰','雷电','法阵','冰霜','投射物','爆破','光束','混沌','首领'];
 function makeFilters(){
   const tags=new Set(items.flatMap(w=>w.tags));tags.add('全部');
   if(!tags.has(category))category='全部';
@@ -93,7 +93,7 @@ $('upload').onchange=async e=>{const file=e.target.files[0];if(!file)return;e.ta
   if(object.format!=='exile-vfx/1'||!Array.isArray(object.items)||ids.length!==object.items.length)throw Error();
   const old=favs.size;ids.forEach(id=>favs.add(id));write('favs',[...favs]);syncFavs();notify('新增 '+(favs.size-old)+' 件收藏');
 }catch{notify('请使用从本画廊导出的收藏 JSON 文件')}};
-function clipsPaused(){return document.hidden||dialog.open||$('guide').open}
+function clipsPaused(){return document.hidden||dialog.open||$('guide').open||$('creator').open}
 function playUI(){const label=playing?'全部暂停':'全部播放';$('toggle').replaceChildren(icon(playing?'pause':'play'),label);$('toggle').setAttribute('aria-label',label)}
 function playCard(node){
   const w=activeCards.get(node);if(!w)return;
@@ -258,6 +258,7 @@ function configureBridge(w){
 function show(w,focus){
   if(!w)return;
   configureBridge(w);
+  configureGame(w);
   if(focus)openingFocus=focus;
   current=w;if(!dialog.open){$('rate').value=$('speed').value;dialog.showModal();syncPlayback()}
   dialog.scrollTop=0;$('name').textContent=w.zh;$('en').textContent=[w.en,w.id].filter(Boolean).join('　/　');heart($('like'),w);
@@ -310,8 +311,8 @@ dialog.onclose=()=>{
 };
 for(const d of [dialog,$('guide')])d.addEventListener('click',e=>{if(e.target!==d)return;const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()});
 document.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||$('guide').open)return;
-  if(dialog.open){if(e.target.tagName==='SELECT')return;
+  if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing||$('guide').open||$('creator').open)return;
+  if(dialog.open){if(e.target.closest('select,input,summary,#lePanel'))return;
     if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();let d=e.key==='ArrowLeft'?-1:1;if(e.shiftKey)jump(d);else seekTo(+seek.value+d)}
     if(e.code==='Space'){e.preventDefault();toggleFilm()}return;
   }
@@ -331,14 +332,160 @@ async function load(manual=false){
     $('nativeOnly').hidden=!hasNative;$('nativeHelp').hidden=!hasNative;
     if(!hasNative)onlyNative=false;
     catalog=data.catalog;$('catalog').hidden=!catalog;failed=false;
-    items=data.items.map((w,i)=>({...w,num:i+1,index:compact([w.id,w.zh,w.en,w.boss,...w.aliases,...w.tags,...w.labels,'#'+String(i+1).padStart(3,'0')].join(' / '))}));
+    items=data.items.map((w,i)=>({...w,num:i+1,index:compact([w.id,w.zh,w.en,w.author,w.boss,...w.aliases,...w.tags,...w.labels,'#'+String(i+1).padStart(3,'0')].join(' / '))}));
     makeFilters();render();if(manual)notify('已刷新，共 '+items.length+' 件作品');
     else{const selected=filtered.find(w=>w.id===fromUrl.get('work'));if(selected){
       const mode=fromUrl.get('source');
       if(selected.native&&sourceModes.includes(mode))preferredSource=mode;
       show(selected);
+      if(!embedded&&fromUrl.get('panel')==='game'){
+        le.open=true;le.scrollIntoView({block:'nearest'});
+      }
     }}
   }catch{failed=true;if(items.length)notify('刷新失败，已保留当前作品');else render()}
   finally{grid.setAttribute('aria-busy','false')}
 }
+// Keep decisions bound to the selected work. Never run a conversion on opening the panel.
+const le=$('lePanel'),leBtn=$('leAction'),trust=$('trustBlend');
+let leSeq=0,leBusy=false;
+function configureGame(w){
+  leSeq++;le.open=false;le.hidden=!!embedded;trust.checked=false;
+  $('leBadge').textContent=w.native?'已有原生包':w.media.blend?'可转换工程':'缺少工程';
+  $('leDownload').hidden=$('leCmdRow').hidden=$('leTrust').hidden=$('leTarget').hidden=$('leCancel').hidden=leBtn.hidden=true;
+  $('leDownload').removeAttribute('href');$('leText').textContent='';$('leTitle').textContent=w.id;
+}
+async function copyLabel(button,value){
+  const old=button.textContent;
+  try{await navigator.clipboard.writeText(value);button.textContent='已复制'}
+  catch{button.textContent='请手动复制';const range=document.createRange();range.selectNodeContents(button.previousElementSibling);const sel=getSelection();sel.removeAllRanges();sel.addRange(range)}
+  setTimeout(()=>button.textContent=old,1700);
+}
+$('copyWork').onclick=()=>copyLabel($('copyWork'),current.id);
+$('copyCmd').onclick=()=>copyLabel($('copyCmd'),$('leCmd').textContent);
+le.ontoggle=()=>{if(le.open&&current&&!leBusy)gameStep('status')};
+$('leCancel').onclick=()=>gameStep('status');
+trust.onchange=()=>{leBtn.disabled=!trust.checked};
+function offer(label,fn){leBtn.hidden=false;leBtn.disabled=false;leBtn.textContent=label;leBtn.onclick=fn}
+async function gameStep(action,token){
+  if(!current||leBusy)return;
+  const uid=current.id,seq=++leSeq,url='/api/v1/local-exile/'+uid+'/';
+  const msg=$('leText'),convert=!$('leTrust').hidden&&trust.checked;
+  leBusy=true;le.setAttribute('aria-busy','true');
+  leBtn.hidden=$('leCancel').hidden=$('leTrust').hidden=true;
+  msg.textContent={status:'正在读取本机配置…',check:convert?'正在转换、检查动作并编译试放脚本，复杂工程需要几分钟…':'正在核对素材、编译试放脚本并检查冲突…',install:'正在安装并核对双端文件…',remove:'正在检查文件并移除试放 Mod…'}[action];
+  const stale=()=>seq!==leSeq||current?.id!==uid;
+  try{
+    const res=await fetch(url+action,action==='status'?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token,convert})});
+    const r=await res.json();if(stale())return;
+    if(!res.ok)throw Error(r.error||'请检查本机服务');
+    if(action==='status'){
+      $('leCmdRow').hidden=$('leDownload').hidden=$('leTarget').hidden=true;
+      trust.checked=false;
+      if(!r.installed&&!r.hasBlend&&uid.startsWith('MOD-')){
+        msg.textContent='视频已收录。补上对应的 .blend 工程即可继续，作品编号和收藏保持不变。';
+        offer('补充 Blender 工程',()=>$('attachBlend').click());return;
+      }
+      if(!r.available){msg.textContent=r.reason||'请先配置本机 Local Exile 路径。';return}
+      $('leTarget').hidden=false;$('leTarget').textContent='目标：'+r.target;
+      if(r.installed){
+        $('leBadge').textContent='已安装';$('leCmdRow').hidden=false;$('leCmd').textContent=r.command;
+        msg.textContent='在独处地图的聊天栏输入下方命令。可在末尾加空格和缩放倍数，例如 10。';
+        offer('移除试放 Mod',()=>{
+          msg.textContent='将从双端移除这件作品的试放 Mod。已改动的文件会保留，画廊作品仍可使用。';
+          $('leCancel').hidden=false;offer('确认移除',()=>gameStep('remove',r.token));
+        });
+      }else if(!r.hasBlend){msg.textContent='WebM 只能在画廊播放。请用新的作品标识导入视频和对应的 .blend 工程。'}
+      else{
+        $('leBadge').textContent=r.hasNative?'已有原生包':'可转换工程';
+        msg.textContent=r.hasNative?'检查资源和试放脚本，生成可下载的双端包。此步不会安装。':'将工程时间轴转换为骨骼动效，再生成双端包。材质、光晕和粒子可能有差异。';
+        $('leTrust').hidden=r.hasNative;
+        offer(r.hasNative?'检查并生成 Mod':'转换并检查',()=>gameStep('check',r.token));leBtn.disabled=!r.hasNative;
+      }
+    }else if(action==='check'){
+      $('leBadge').textContent='预检通过';$('leCmdRow').hidden=false;$('leCmd').textContent=r.command;
+      msg.textContent='已通过本机预检 · '+r.layers.length+' 层 / '+(r.durationMs/1000).toFixed(2)+' 秒 / '+r.fileCount+' 文件。请先关闭游戏和 Gateway，再安装到目标的 Client/Mods 与 Mods/Binaries。';
+      $('leDownload').href=url+'download';$('leDownload').hidden=false;$('leCancel').hidden=false;
+      offer('安装到 Local Exile',()=>gameStep('install',r.token));
+    }else{
+      $('leBadge').textContent=action==='install'?'已安装':'已移除';
+      $('leCmdRow').hidden=action==='remove';
+      msg.textContent=action==='install'?'双端文件已校验。重启 Gateway 和客户端，进入独处地图，在聊天栏粘贴下方命令。':'已移除试放 Mod，重启后生效。';
+      offer('重新检查状态',()=>gameStep('status'));
+    }
+  }catch(e){if(!stale()){msg.textContent=e.message||'本机服务异常';offer('重新检查状态',()=>gameStep('status'))}}
+  finally{
+    leBusy=false;le.removeAttribute('aria-busy');
+    if(stale()&&le.open&&current)gameStep('status');
+  }
+}
 $('refresh').onclick=()=>load(true);load();
+
+const editor=$('creator'),form=$('createForm'),preview=$('clipPreview'),message=$('creatorMessage');
+let localClip,autoTitle='';
+$('createWork').hidden=!!embedded;
+$('createWork').onclick=()=>{editor.showModal();syncPlayback()};
+$('exitCreator').onclick=()=>editor.close();
+editor.onclose=()=>{
+  preview.pause();preview.removeAttribute('src');preview.load();preview.hidden=true;
+  if(localClip)URL.revokeObjectURL(localClip);localClip=null;autoTitle='';form.reset();syncPlayback();
+  form.querySelector('details').open=false;editor.scrollTop=0;
+  message.textContent='视频最长 10 分钟，文件合计限 64 MiB。';
+};
+$('clipInput').onchange=e=>{
+  preview.pause();preview.removeAttribute('src');preview.load();preview.hidden=true;
+  if(localClip)URL.revokeObjectURL(localClip);
+  localClip=null;
+  const file=e.target.files[0];
+  if(!form.elements.title.value||form.elements.title.value===autoTitle){
+    autoTitle=file?file.name.replace(/\.webm$/i,'').slice(0,80):'';form.elements.title.value=autoTitle;
+  }
+  if(!file){message.textContent='请选择 WebM 预览视频。';return}
+  preview.hidden=false;localClip=URL.createObjectURL(file);preview.src=localClip;
+  message.textContent='正在读取预览…';
+};
+preview.onerror=()=>{if(localClip)message.textContent='无法播放，请使用浏览器支持的 WebM 视频。'};
+preview.onloadedmetadata=()=>{
+  if(Number.isFinite(preview.duration))preview.currentTime=preview.duration/2;
+  message.textContent='请核对帧率，拖动预览进度条选择封面。';
+};
+function encodeFile(file){return new Promise((resolve,reject)=>{
+  const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);
+  reader.onerror=()=>reject(Error('文件读取失败，请重新选择。'));reader.readAsDataURL(file);
+})}
+$('attachBlend').onchange=async e=>{
+  const file=e.target.files[0],uid=current?.id;e.target.value='';
+  if(!file||!uid||leBusy)return;
+  if(file.size>64*1024**2){$('leText').textContent='文件合计限 64 MiB。';return}
+  leBtn.disabled=leBusy=true;$('leText').textContent='正在补充工程…';
+  try{
+    const res=await fetch('/api/v1/player-works/'+uid+'/blend',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({blend:await encodeFile(file)})});
+    const result=await res.json();if(!res.ok)throw Error(result.error);
+    if(current?.id===uid){const next=new URL(location.href);next.searchParams.set('work',uid);next.searchParams.set('panel','game');location.replace(next)}
+  }catch(error){if(current?.id===uid)$('leText').textContent=error.message||'保存失败'}
+  finally{leBtn.disabled=leBusy=false;if(le.open&&current&&current.id!==uid)gameStep('status')}
+};
+form.onsubmit=async event=>{
+  event.preventDefault();preview.pause();
+  const video=$('clipInput').files[0],blend=$('projectInput').files[0];
+  if(!video||preview.readyState<2||preview.seeking||!Number.isFinite(preview.duration)){
+    message.textContent='请等待预览就绪，或重新选择含时长信息的 WebM。';return;
+  }
+  if(video.size+(blend?.size||0)>64*1024**2){message.textContent='文件过大，请压缩到 64 MiB 内。';return}
+  const info=Object.fromEntries(new FormData(form));info.fps=Number(info.fps);
+  info.frames=Math.round(preview.duration*info.fps);
+  if(!preview.videoWidth||!preview.videoHeight||!info.frames||preview.duration>600){message.textContent='请使用 10 分钟内且至少一帧的 WebM 视频。';return}
+  info.cover=Math.min(info.frames,1+Math.floor(preview.currentTime*info.fps));
+  const canvas=el('canvas');canvas.width=Math.max(1,Math.round(Math.min(1280,preview.videoWidth,1280*preview.videoWidth/preview.videoHeight)));
+  canvas.height=Math.max(1,Math.round(canvas.width*preview.videoHeight/preview.videoWidth));
+  $('installWork').disabled=$('exitCreator').disabled=true;editor.oncancel=e=>e.preventDefault();
+  message.textContent='正在保存到本机…';
+  try{
+    canvas.getContext('2d').drawImage(preview,0,0,canvas.width,canvas.height);
+    const body={info,cover:canvas.toDataURL('image/png').split(',')[1],video:await encodeFile(video)};
+    if(blend)body.blend=await encodeFile(blend);
+    const res=await fetch('/api/v1/player-works',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const result=await res.json();if(!res.ok)throw Error(result.error);
+    location.assign('/?tag='+encodeURIComponent('玩家自制')+'&work='+result.id);
+  }catch(error){message.textContent=error.message||'导入失败，请检查本机服务。'}
+  finally{$('installWork').disabled=$('exitCreator').disabled=false;editor.oncancel=null}
+};

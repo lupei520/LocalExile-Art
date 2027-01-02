@@ -12,9 +12,9 @@ from urllib.parse import parse_qs, urlencode, urlsplit
 
 import catalog
 try:
-    from vfxbridge import library as bridge_library
+    from converter.vfxbridge import library as bridge_library
 except ModuleNotFoundError as err:
-    if err.name != 'vfxbridge':
+    if err.name not in ('converter', 'converter.vfxbridge'):
         raise
     bridge_library = None
 
